@@ -204,7 +204,7 @@ check_syntax() {
 }
 
 check_tests() {
-  ( cd "$ROOT" && node --test test/ )
+  ( cd "$ROOT" && node --test test/plugin.test.mjs test/review.test.mjs )
 }
 
 check_lint() {
@@ -263,7 +263,7 @@ printf '  mode:  %s\n' "$([ "$FULL" -eq 1 ] && printf 'full (live boot + MCP)' |
 # [1/6] static checks ----------------------------------------------------------
 printf '\n[1/6] static checks\n'
 run_ok "syntax: node --check src/index.js src/frontmatter.js scripts/lint-skills.mjs scripts/review-surface.mjs scripts/build-review-pack.mjs" "$(logfile syntax)" check_syntax
-run_ok "unit tests: node --test test/ (plugin + review build)" "$(logfile unit-tests)" check_tests
+run_ok "unit tests: node --test test/plugin.test.mjs test/review.test.mjs" "$(logfile unit-tests)" check_tests
 run_ok "skills lint: node scripts/lint-skills.mjs" "$(logfile lint-skills)" check_lint
 run_ok "package manifest: dsh.bundle.patch exists, engines.dsh present" "$(logfile manifest)" check_manifest
 
