@@ -1,0 +1,39 @@
+# Releasing
+
+Releases start by pushing a `v*` tag; `.github/workflows/release.yml` tests the
+commit and publishes it to npm with a provenance attestation. The tag also
+triggers `.github/workflows/github-release.yml`, which creates the GitHub
+Release.
+
+## Trusted publishing
+
+The workflow authenticates with npm trusted publishing (OIDC); no npm token is
+stored in GitHub. The package must list this repository and workflow as a
+trusted publisher on npm:
+
+- Provider: GitHub Actions
+- Repository: `Stijnus/dsh-rev-eng`
+- Workflow filename: `release.yml`
+- Allowed action: `npm publish`
+- Environment: none
+
+To create or recreate that relationship, sign in to npm with 2FA and run:
+
+```sh
+npm trust github dsh-rev-eng \
+  --repo Stijnus/dsh-rev-eng \
+  --file release.yml \
+  --allow-publish
+```
+
+`npm trust list dsh-rev-eng` shows the configured entries.
+
+## Checklist
+
+1. `git status --porcelain` is empty and `git rev-parse --abbrev-ref HEAD` is
+   `main`; `npm test` and `node scripts/lint-skills.mjs` pass.
+2. The version in `package.json` and the `CHANGELOG.md` entry agree.
+3. `git tag -a "v<version>" -m "<version>"`, push `main`, then push the tag.
+4. Verify the publish: `npm view dsh-rev-eng@<version> version` and
+   `npm view dsh-rev-eng@<version> dist.attestations`.
+5. Confirm the GitHub Release exists for the tag.
