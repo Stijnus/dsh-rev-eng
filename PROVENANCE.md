@@ -52,7 +52,15 @@ New in this package:
   skills linter `scripts/lint-skills.mjs`, and the test suite under `test/`.
 - Documentation: [README.md](README.md), [CHANGELOG.md](CHANGELOG.md),
   [docs/adaptation.md](docs/adaptation.md), [docs/rea-disclaimer.md](docs/rea-disclaimer.md),
-  and this file.
+  [docs/AUTHORIZATION.md](docs/AUTHORIZATION.md), and this file.
+- The read-only review build under `review/`: the private
+  `dsh-rev-eng-review` manifest, its bundle patch with the read-only REA row,
+  its README, and `review/rea-6.8.0-surface.json`. The snapshot is a vendored
+  copy of the `rea-agents@6.8.0` per-tool effect audit and schema sizes, used
+  offline to derive and check the allow list; its source digests are recorded
+  in the file. It contains no REA code.
+- `scripts/review-surface.mjs` and `scripts/build-review-pack.mjs`, plus
+  `test/review.test.mjs` and the review checks in `verification/`.
 - The verification harness under `verification/`.
 
 Not shipped: the staged upstream sources (`vendor/`) are a development

@@ -11,6 +11,14 @@ MCP server adds 229 analysis tools for sessions that need them.
 
 Requires DeepSeek Harness `>=0.2.1-rc.3 <0.3.0-0` and Node.js >= 22.
 
+Installing the bundle gives the agent instructions, not powers: `skills/` is
+Markdown and the plugin layer only serves it. Analysis tools are a separate
+opt-in mount. [docs/AUTHORIZATION.md](docs/AUTHORIZATION.md) records what each
+layer can do, what you must authorize before analyzing anything, and how the
+read-only [review build](review/README.md) limits the tool surface to 28 tools
+that cannot launch a process, write a file, reach the network, change a device,
+or execute target code.
+
 ## What you get
 
 ### Reverse engineering with REA
@@ -463,6 +471,31 @@ in the repository's `notes/bama-adaptations.md` and `notes/rea-adaptations.md`.
   upstream notices for REA (Copyright (c) 2026 morluto) and BAMA (Copyright (c)
   2026 Dave Ebbelaar).
 - [CHANGELOG.md](CHANGELOG.md) lists the 0.1.0 contents.
+- [docs/AUTHORIZATION.md](docs/AUTHORIZATION.md) documents the authorization
+  boundaries and the read-only review build.
+
+## Authorization and the review build
+
+Two documents bound what this package may do:
+
+- [docs/AUTHORIZATION.md](docs/AUTHORIZATION.md) — the capability layers
+  (skills, plugin, full REA mount, read-only mount), the authorization you must
+  hold for an artifact, a device, a network, and the output, the consent gates
+  in practice, data handling, and what is machine-checked versus policy.
+- [review/README.md](review/README.md) — the read-only review build. It ships
+  the REA skill and one REA MCP row whose `toolPolicy.allow` lists 28 tools
+  that REA's own effect audit declares free of external effects. BAMA and the
+  installers are excluded because this build must not compile or run anything.
+
+```sh
+npm run review:check   # allow list vs the vendored REA 6.8.0 effect audit
+npm run review:pack    # dist/dsh-rev-eng-review-<version>.tgz (private package)
+```
+
+The full 229-tool mount is unchanged and still opt-in; see
+[Optional: REA MCP server](#optional-rea-mcp-server). The review build exists so
+a reviewer can install the skill and a representative read-only tool surface
+without mounting execution, debugger, browser, or device tools.
 
 ## Responsible use
 
@@ -475,8 +508,10 @@ to analyze, and keep the scope explicit. Read the upstream
 ## Development
 
 ```sh
-npm test                    # syntax checks + plugin unit tests
+npm test                    # syntax checks + plugin and review-build unit tests
 npm run lint:skills         # validate every SKILL.md, link, and frontmatter rule
+npm run review:check        # read-only allow list vs the vendored REA effect audit
+npm run review:pack         # build dist/dsh-rev-eng-review-<version>.tgz
 ./verification/verify.sh    # acceptance gate in an isolated DSH_HOME
 ./verification/verify.sh --full   # plus a live boot and REA MCP connection check
 ```
