@@ -1,5 +1,9 @@
 # dsh-rev-eng working tree
 
+# review build outputs
+/.review-build/
+/dist/
+
 node_modules/
 vendor/
 .dsh-test/

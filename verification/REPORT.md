@@ -638,3 +638,68 @@ dsh plugin --profile desktop add dsh-rev-eng
 - Single-channel cleanup: the drop-in copy in `~/.dsh/skills` was removed with
   `scripts/install.sh --uninstall` after the bundle install, so only the bundle
   provider claims the 23 skill names.
+
+## Addendum (2026-12-07): read-only review build
+
+Executed on the review branch, in the same isolated `DSH_HOME` pattern as the
+gate above.
+
+### Build
+
+```sh
+node scripts/build-review-pack.mjs
+# built dist/dsh-rev-eng-review-0.1.0.tgz (77.5 KiB, 20 files)
+```
+
+Contents: `package.json`, `cordis.patch.yml`, `README.md`, `src/`, one skill
+(`skills/reverse-engineer-anything/`), `docs/AUTHORIZATION.md`,
+`docs/rea-disclaimer.md`, `LICENSE`, `PROVENANCE.md`, `CHANGELOG.md`, and
+`surface/rea-6.8.0-surface.json`. No `scripts/install.*`, no BAMA skill, no
+lifecycle scripts.
+
+### Read-only allow list
+
+- Derived from `rea-agents@6.8.0` (`dist/contracts/toolEffects.js`): 115 of 229
+  tools declare no `mutatesTarget`, `writesFilesystem`, `launchesProcess`,
+  `accessesNetwork`, `changesUiState`, `mayDiscardData`,
+  `executesForeignCode` or `mutatesDevice`.
+- Mounted subset: 28 file-level inspectors, comparators and Evidence readers
+  that need no opened binary. `maxTools: 28`, `maxSchemaBytes: 786432`
+  (measured 452,374 bytes), `maxListPages: 4`.
+- `node scripts/review-surface.mjs --check` → `review surface OK: 28 of 115
+  read-only tools mounted, 452374 measured schema bytes`.
+
+### Isolated install and live boot (executed)
+
+```sh
+DSH_HOME=<repo>/.dsh-test/review-home dsh plugin --profile web add dist/dsh-rev-eng-review-0.1.0.tgz
+DSH_HOME=<repo>/.dsh-test/review-home dsh --profile web --dump-config
+DSH_HOME=<repo>/.dsh-test/review-home dsh --profile web --port 0 --no-open
+```
+
+- pnpm accepted the tarball: `+ dsh-rev-eng-review 0.1.0`, `Done in 521ms`.
+- The composed tree contains `# == dsh-rev-eng-review` →
+  `- id: rev-eng-skills / name: dsh-rev-eng-review` and
+  `- id: rea-review-mcp` with `serverName: rea-review`, the pinned
+  `rea-agents@6.8.0 mcp` launcher, `toolCallTimeoutMs: 600000`, the
+  28-entry `toolPolicy.allow` block, `maxTools: 28` and
+  `maxSchemaBytes: 786432`.
+- `dsh web` booted (`dsh web: http://127.0.0.1:60168/?token=…`) and spawned
+  `npm exec rea-agents@6.8.0 mcp`. No `mcp-client(rea-review)` error lines and
+  no `did not activate` warnings: the allow list, tool count and schema budget
+  were accepted by the client's synchronization.
+- A rejected allow name or an over-budget schema array fails that
+  synchronization loudly (the client throws `server did not list allowed
+  tools: …` / `selected tool schemas require …`), which is why the absence of
+  those lines is the signal. The negative controls for the rule itself are unit
+  tests: adding `open_binary` or drifting `maxTools` makes
+  `scripts/review-surface.mjs --check` fail.
+
+### Limits
+
+- The rule reads REA's own effect declarations. It does not independently
+  verify REA's implementation; a misdeclared tool would pass. The vendored
+  snapshot, its digests and the derivation script exist so a reviewer can
+  re-derive the set or audit the 28 mounted tools directly.
+- The live check proves the client accepted the surface; it did not call each
+  of the 28 tools against a sample artifact.

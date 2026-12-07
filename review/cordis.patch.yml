@@ -1,0 +1,73 @@
+# Bundle layer for dsh-rev-eng-review (review build).
+#
+# Two rows:
+#
+# 1. `rev-eng-skills` mounts the same plugin as the production bundle. Its
+#    skill provider serves skills/ (here: only `reverse-engineer-anything`).
+#
+# 2. `rea-review-mcp` mounts the REA MCP server with `toolPolicy.allow` limited
+#    to the 28 tools whose own effect declaration reports no external effect:
+#    they read the selected local artifact or retained Evidence and never
+#    launch a process, write a file, open a network connection, change a device
+#    or execute target code. scripts/review-surface.mjs re-derives that set from
+#    review/rea-6.8.0-surface.json and fails on drift; npm test runs it.
+#
+# serverName is `rea-review`, so public tool names are
+# `mcp__rea-review__<rawName>`. It is deliberately not `rea`: the production
+# row and REA's own `rea setup --client dsh` already use that namespace, and dsh
+# refuses two live rows with the same serverName. With a separate namespace the
+# review mount can coexist with a production mount for side-by-side comparison.
+#
+# failOnStartupError is false: a missing toolchain or an offline npx never
+# aborts the harness boot; the session starts without the tools and the client
+# logs `mcp-client(rea-review)`.
+#
+# Widening the surface is a deliberate edit: add raw names to `allow`, raise
+# `maxTools` to the new length and raise `maxSchemaBytes` if the schema total
+# grows. Every added tool must also be added to the mounted-tools table in
+# docs/AUTHORIZATION.md, which npm test cross-checks.
+- insert:
+    - id: rev-eng-skills
+      name: dsh-rev-eng-review
+    - id: rea-review-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: rea-review
+        transport: stdio
+        command: npx
+        args: ['-y', 'rea-agents@6.8.0', 'mcp']
+        toolCallTimeoutMs: 600000
+        failOnStartupError: false
+        toolPolicy:
+          allow:
+            - compare_artifacts
+            - compare_bundles
+            - get_evidence_bundle
+            - inspect_analysis_settings
+            - inspect_apk_signature
+            - inspect_apple_ips
+            - inspect_byte_entropy
+            - inspect_desktop_application
+            - inspect_devicetree
+            - inspect_electron_fuses
+            - inspect_elf_notes
+            - inspect_erlang_beam
+            - inspect_go_binary
+            - inspect_kernel_module
+            - inspect_keyed_archive
+            - inspect_managed_artifact
+            - inspect_managed_native_boundaries
+            - inspect_model_artifact
+            - inspect_native_exports
+            - inspect_pe_certificates
+            - inspect_pe_imports
+            - inspect_pe_load_config
+            - inspect_pe_resources
+            - inspect_python_pyc
+            - inspect_rust_binary
+            - list_unknowns
+            - match_native_functions
+            - open_bundle_resources
+          maxTools: 28
+          maxSchemaBytes: 786432
+          maxListPages: 4
