@@ -5,9 +5,11 @@ Port of the REA skill pack into the `dsh-rev-eng` DeepSeek Harness plugin bundle
 ## Source
 
 - Repository: https://github.com/morluto/rea
-- Commit: `3b242491a430b3807853436bfeb9568d606169ac`
-- Package and version: `rea-agents@6.8.0` (npm), upstream skill metadata recorded
-  version 49 with 229 tools; the metadata block is not shipped.
+- Commit: `fc6867c5145d81031fe7637a56b75e4b720f20c9`
+- Package and version: `rea-agents@7.0.0` (npm), upstream skill metadata recorded
+  version 63 with 274 tools; the metadata block is not shipped.
+- Baseline: the 0.1.0 package shipped 6.8.0 at commit `3b24249` (skill version
+  49, 229 tools). The refresh log is at the end of this file.
 - Staged upstream copy: `vendor/rea/` (`DISCLAIMER.md`, `LICENSE`,
   `package.json`, `skills/reverse-engineer-anything/`). `vendor/rea/README.md`
   was not present in the stage; CLI and MCP facts came from the shipped skill
@@ -192,3 +194,24 @@ client-versus-provider deadline distinction, and every reference guide.
   and is below the 330000 ms Ghidra cold-start default, so it would still time
   out on a native cold import. Setup preserves the field, so the same value can
   be added to a setup-written row.
+
+
+## 7.0.0 refresh (2026-12-07)
+
+The 7.0.0 skill tree was merged into this adapted tree with a three-way merge
+(ours = adapted 6.8.0, base = upstream 6.8.0, theirs = upstream 7.0.0), then the
+adaptation rules were re-applied by hand. Four files needed conflict resolution;
+the rest merged cleanly.
+
+| File | Resolution |
+| --- | --- |
+| `SKILL.md` | Kept the dsh connection/recovery sections and the dsh guide link; took the new description clause for Linux desktop apps and the new guide entries; took 7.0.0's CLI trust guidance; dropped upstream's duplicated CLI fallback block and the client-marketplace exception (no dsh equivalent). |
+| `references/connection-and-recovery.md` | Kept the dsh remedy table and repair ladder; took 7.0.0's `update_mode` guidance, the `{"detail": "complete"}` diagnostics note, and the recovery-ladder links where they replace duplicated text. |
+| `references/environments.md` | Took the new `timeout_ms` / `duration_ms` step wording, kept "session" as the dsh term. |
+| `references/native-and-artifacts.md` | Took the new retained-Evidence and `reset_investigation` paragraph; prepended the dsh tool-name note. |
+| `references/desktop-build.md` | New upstream guide. Adapted: `claude -p` became `dsh headless`; the named default judge model became "agentenv's built-in default"; added the dsh tool-name note. |
+| `references/dsh-harness.md` | Ours only. Pinned to 7.0.0 and gained a "Limiting the advertised tools" section for `--tool-families`, `REA_MCP_TOOL_FAMILIES` and `--tool-catalog-profile hot-cold`. |
+
+Dropped metadata is still dropped: the flat frontmatter subset cannot carry
+`metadata.version` / `metadata.tool_count`, so those live in this log and in the
+README counts instead.

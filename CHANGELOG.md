@@ -5,7 +5,30 @@ All notable changes to this package are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.2.0] - 2026-12-07
+
+Upstream refresh plus the read-only review build. REA moves from 6.8.0 to
+7.0.0 (229 → 274 MCP tools, skill revision 49 → 63) and BAMA from 1.0.0 to
+1.1.1. The plugin package version follows to 0.2.0.
+
+### Changed
+
+- **REA 7.0.0.** Pinned to commit `fc6867c5145d81031fe7637a56b75e4b720f20c9`. The skill
+  body, all eight upstream reference guides and the description are the 7.0.0
+  text with the dsh adaptation re-applied; `references/desktop-build.md` is new.
+  The dsh guide gains the 7.0.0 tool-surface controls (`--tool-families`,
+  `--tool-catalog-profile hot-cold`), the `update_mode` recovery path, and the
+  new provider notes.
+- **BAMA 1.1.1.** Pinned to commit `22dc792ea040a35270c219c669f626594267aa1f`.
+  Adds `mac-design/app-shell.md` and updates the app-shell grid guidance,
+  layout checks, build/snapshot scripts, and the agent-CLI template.
+- `patches/rea-mcp.yml`, both installers, `verification/verify.sh`, the README,
+  `docs/adaptation.md` and `PROVENANCE.md` pin `rea-agents@7.0.0`.
+- The review build regenerates its effect audit for 7.0.0. `scripts/review-surface.mjs`
+  now accepts both audit shapes: the single `TOOL_EFFECTS` record in 6.x and
+  the per-family `*_TOOL_CONTRACTS` arrays from 7.0.0 on.
+- `npm test` runs both test files and syntax-checks the review scripts.
+- `README.md` documents the authorization boundaries and links the review build.
 
 ### Added
 
@@ -15,22 +38,17 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
   output, consent gates, data handling, and prohibited uses.
 - Read-only review build under `review/`: a private `dsh-rev-eng-review`
   package that ships the REA skill and one REA MCP row limited by
-  `toolPolicy.allow` to 28 tools whose `rea-agents@6.8.0` effect audit declares
+  `toolPolicy.allow` to 41 tools whose `rea-agents@7.0.0` effect audit declares
   no target mutation, file write, process launch, network access, UI change,
   data loss, foreign-code execution or device mutation. BAMA and the drop-in
-  installers are excluded.
+  installers are excluded. At 7.0.0, 118 of 274 tools satisfy the rule.
 - `scripts/review-surface.mjs` derives the read-only set from the vendored
-  effect audit and fails on drift; `review/rea-6.8.0-surface.json` records the
-  audit, catalog and tarball digests plus the per-tool effects.
+  effect audit and fails on drift; `review/rea-7.0.0-surface.json` records the
+  audit tree, catalog and package digests plus the per-tool effects.
 - `scripts/build-review-pack.mjs` stages and packs the review build with an
   isolated npm cache, so the build writes only inside the checkout.
 - `test/review.test.mjs` and the review checks in `verification/verify.sh`:
   allow-list invariants, the mounted-tools table, and staged package contents.
-
-### Changed
-
-- `npm test` runs both test files and syntax-checks the review scripts.
-- `README.md` documents the authorization boundaries and links the review build.
 
 ## [0.1.0] - 2026-10-28
 

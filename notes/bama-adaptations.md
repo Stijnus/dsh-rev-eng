@@ -1,8 +1,8 @@
 # BAMA adaptations
 
 - Source: https://github.com/daveebbelaar/bama
-- Commit: `15356bd8ebff408222ad21395aea09bd74b15310`
-- Version: `1.0.0` (from `.claude-plugin/plugin.json`)
+- Commit: `22dc792ea040a35270c219c669f626594267aa1f`
+- Version: `1.1.1` (tag `bama--v1.1.1`; 0.1.0 shipped 1.0.0 at `15356bd`)
 - License: MIT
 - Staged source: `vendor/bama/` (gitignored)
 - Ship: 21 skills, 82 skill files, plus 13 files under `skills/app-brief/specs/`
@@ -115,3 +115,19 @@ after the substitutions; line wraps and duplicated words were fixed.
 ## Open questions
 
 BLOCKER: none.
+
+
+## 1.1.1 refresh (2026-12-07)
+
+Three-way merge of upstream 1.0.0 → 1.1.1 into the flat adapted tree: 81 files
+merged cleanly, no conflicts, 23 files were new upstream paths.
+
+New content: `skills/mac-design/app-shell.md` (shipped as-is) and 1.1.1's
+changes to `layout-grid/SKILL.md`, `mac-design/{SKILL,design-rules,patterns,toolbars}.md`,
+`test-mac-app/SKILL.md`, `new-mac-app` template (`build.sh`, `tools/check-layout.swift`,
+`tools/snap.sh`, `scripts/new-app.sh`), the agent-CLI template, and the launcher
+and screenshots example specs.
+
+Re-dropped after the merge, as in 1.0.0: every `agents/openai.yaml` display file
+(now 21 again) and `new-mac-app/template/CLAUDE.md` (the shipped template keeps
+`AGENTS.md`). No other upstream file was added to the package.

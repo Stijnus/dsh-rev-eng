@@ -1,10 +1,10 @@
 # dsh-rev-eng
 
-One DeepSeek Harness plugin, two skill packs: **REA 6.8.0** for understanding
-shipped apps, binaries, and bundles, and **BAMA 1.0.0** for taking a native
+One DeepSeek Harness plugin, two skill packs: **REA 7.0.0** for understanding
+shipped apps, binaries, and bundles, and **BAMA 1.1.1** for taking a native
 macOS app from idea to Dock. 23 skills total (21 BAMA + 1 REA + the `rev-eng`
 router) ride with every profile that installs the bundle, and the optional REA
-MCP server adds 229 analysis tools for sessions that need them.
+MCP server adds 274 analysis tools for sessions that need them.
 
 [![npm version](https://img.shields.io/npm/v/dsh-rev-eng?color=cb3837&label=npm)](https://www.npmjs.com/package/dsh-rev-eng)
 [![GitHub](https://img.shields.io/github/stars/Stijnus/dsh-rev-eng?label=GitHub&color=24292f)](https://github.com/Stijnus/dsh-rev-eng)
@@ -15,7 +15,7 @@ Installing the bundle gives the agent instructions, not powers: `skills/` is
 Markdown and the plugin layer only serves it. Analysis tools are a separate
 opt-in mount. [docs/AUTHORIZATION.md](docs/AUTHORIZATION.md) records what each
 layer can do, what you must authorize before analyzing anything, and how the
-read-only [review build](review/README.md) limits the tool surface to 28 tools
+read-only [review build](review/README.md) limits the tool surface to 41 tools
 that cannot launch a process, write a file, reach the network, change a device,
 or execute target code.
 
@@ -28,11 +28,11 @@ binaries, Electron and JavaScript bundles, Android packages, firmware, GPU code
 objects, .NET assemblies, packaged apps, and runtime captures. The skill routes
 the target, gathers evidence, and reports what it can and cannot establish.
 
-- `reverse-engineer-anything` is the workflow skill. It ships with seven
+- `reverse-engineer-anything` is the workflow skill. It ships with eight
   reference guides covering target handling, evidence workflows, environments,
   runtime observation, Android, JavaScript, and native artifacts, plus a
   dsh-specific guide for the optional MCP mount.
-- The optional REA MCP server exposes 229 tools to the session as
+- The optional REA MCP server exposes 274 tools to the session as
   `mcp__rea__*`, for interactive binary and application analysis.
 - Analysis engines are optional and separate: Hopper, Ghidra, or IDA for native
   code, JADX plus a JDK for Android, Binwalk or Unblob for firmware on Linux.
@@ -205,7 +205,7 @@ without the skills. Use the drop-in copy for a no-install trial.
 
 Installing this pack gives the agent REA's workflow instructions, not REA's
 tools. The MCP server is an explicit opt-in for reverse-engineering sessions.
-REA 6.8.0 officially supports dsh, so REA can write the registration itself; the
+REA 7.0.0 officially supports dsh, so REA can write the registration itself; the
 package also ships an overlay for environments where that setup flow should not
 run.
 
@@ -214,8 +214,8 @@ run.
 Review the read-only plan, then apply it:
 
 ```sh
-npx -y rea-agents@6.8.0 setup --client dsh --skill=false --dry-run --json
-npx -y rea-agents@6.8.0 setup --client dsh --skill=false --yes
+npx -y rea-agents@7.0.0 setup --client dsh --skill=false --dry-run --json
+npx -y rea-agents@7.0.0 setup --client dsh --skill=false --yes
 ```
 
 Setup writes one row with id `rea-mcp`, serverName `rea`, and the
@@ -238,7 +238,7 @@ Inspect the registration with `rea doctor --client dsh --json`; a healthy,
 aligned result appears once the row exists. `rea uninstall` removes the REA row
 and any REA-installed skill.
 
-**Node version gate.** REA 6.8.0's `setup` hard-gates Node: it accepts
+**Node version gate.** REA 7.0.0's `setup` hard-gates Node: it accepts
 `^22.23.4`, `^24.22.1`, or `>=26.12.1`, and refuses other releases. The MCP
 server itself runs fine on the refused versions, so only `setup` is blocked.
 Options when the plan reports the gate:
@@ -253,7 +253,7 @@ Options when the plan reports the gate:
 ### Pack overlay (no setup)
 
 `patches/rea-mcp.yml` is one insert row with the same id and serverName, an
-`npx -y rea-agents@6.8.0 mcp` launcher, and `toolCallTimeoutMs: 600000`.
+`npx -y rea-agents@7.0.0 mcp` launcher, and `toolCallTimeoutMs: 600000`.
 One-shot use, for a single run of a profile:
 
 ```sh
@@ -281,7 +281,7 @@ load failure with missing tools. Use one, not both.
   `config` (REA keeps caller-owned config fields when it later rewrites its own
   row). REA's own static-analysis budget defaults to 300000 ms, and a cold
   native provider import can take longer.
-- **Context cost:** 229 tools enter the model's tool list while the row is
+- **Context cost:** 274 tools enter the model's tool list while the row is
   active. Enable the mount for reverse-engineering sessions rather than as a
   permanent global default when context budget matters.
 - **Connection behavior:** a row that cannot start does not abort the harness.
@@ -483,16 +483,16 @@ Two documents bound what this package may do:
   hold for an artifact, a device, a network, and the output, the consent gates
   in practice, data handling, and what is machine-checked versus policy.
 - [review/README.md](review/README.md) — the read-only review build. It ships
-  the REA skill and one REA MCP row whose `toolPolicy.allow` lists 28 tools
+  the REA skill and one REA MCP row whose `toolPolicy.allow` lists 41 tools
   that REA's own effect audit declares free of external effects. BAMA and the
   installers are excluded because this build must not compile or run anything.
 
 ```sh
-npm run review:check   # allow list vs the vendored REA 6.8.0 effect audit
+npm run review:check   # allow list vs the vendored REA 7.0.0 effect audit
 npm run review:pack    # dist/dsh-rev-eng-review-<version>.tgz (private package)
 ```
 
-The full 229-tool mount is unchanged and still opt-in; see
+The full 274-tool mount is unchanged and still opt-in; see
 [Optional: REA MCP server](#optional-rea-mcp-server). The review build exists so
 a reviewer can install the skill and a representative read-only tool surface
 without mounting execution, debugger, browser, or device tools.

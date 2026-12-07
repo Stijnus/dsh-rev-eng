@@ -6,7 +6,7 @@
 # or a --patch overlay): the result is a duplicate-server-name load failure.
 # Never enable both. Use one, not both.
 #
-# - Official registration: `npx -y rea-agents@6.8.0 setup --client dsh` writes
+# - Official registration: `npx -y rea-agents@7.0.0 setup --client dsh` writes
 #   its own root-level insert with id `rea-mcp` into $DSH_HOME/cordis.patch.yml
 #   (the home patch, every profile, desktop app included). The generated row
 #   carries `serverName`, `transport`, `command` and `args` only: no
@@ -43,7 +43,7 @@
 #           serverName: rea
 #           transport: stdio
 #           command: npx
-#           args: ['-y', 'rea-agents@6.8.0', 'mcp']
+#           args: ['-y', 'rea-agents@7.0.0', 'mcp']
 #           toolCallTimeoutMs: 600000
 #   - insert:
 #       - id: some-other-user-plugin
@@ -55,7 +55,7 @@
 #   recognizable to REA tooling if it ever lands in a file `rea doctor` reads.
 # - `serverName: rea` is the local namespace. The model calls the discovered
 #   tools as `mcp__rea__<rawName>`, for example `mcp__rea__open_binary`.
-# - `transport: stdio` starts `npx -y rea-agents@6.8.0 mcp` as a child of the
+# - `transport: stdio` starts `npx -y rea-agents@7.0.0 mcp` as a child of the
 #   dsh plugin lifecycle. The client removes ambient credential-named and
 #   `DSH_*` variables before launching the child; add any REA_* variable the
 #   server must have to `config.env` instead of relying on the ambient shell.
@@ -79,5 +79,5 @@
         serverName: rea
         transport: stdio
         command: npx
-        args: ['-y', 'rea-agents@6.8.0', 'mcp']
+        args: ['-y', 'rea-agents@7.0.0', 'mcp']
         toolCallTimeoutMs: 600000

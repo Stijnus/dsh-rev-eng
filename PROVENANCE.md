@@ -9,8 +9,8 @@ package when an upstream moves.
 
 | Pack | Upstream repository | Version | Pinned commit |
 | --- | --- | --- | --- |
-| REA | [morluto/rea](https://github.com/morluto/rea) | `rea-agents@6.8.0` (npm) | `3b242491a430b3807853436bfeb9568d606169ac` |
-| BAMA | [daveebbelaar/bama](https://github.com/daveebbelaar/bama) | `1.0.0` | `15356bd8ebff408222ad21395aea09bd74b15310` |
+| REA | [morluto/rea](https://github.com/morluto/rea) | `rea-agents@7.0.0` (npm) | `fc6867c5145d81031fe7637a56b75e4b720f20c9` |
+| BAMA | [daveebbelaar/bama](https://github.com/daveebbelaar/bama) | `1.1.1` | `22dc792ea040a35270c219c669f626594267aa1f` |
 
 Both upstreams ship under the MIT license:
 
@@ -32,10 +32,11 @@ it is reproduced verbatim in [docs/rea-disclaimer.md](docs/rea-disclaimer.md).
 
 Upstream content:
 
-- **REA:** the `reverse-engineer-anything` skill body and its seven reference
+- **REA:** the `reverse-engineer-anything` skill body and its eight reference
   guides: `android-applications.md`, `connection-and-recovery.md`,
-  `environments.md`, `evidence-workflows.md`, `javascript-applications.md`,
-  `native-and-artifacts.md`, and `runtime-observation.md`.
+  `desktop-build.md`, `environments.md`, `evidence-workflows.md`,
+  `javascript-applications.md`, `native-and-artifacts.md`, and
+  `runtime-observation.md`.
 - **BAMA:** all 21 skills with their `references/`, `scripts/`, and `template/`
   assets, plus the example build plans under `specs/` (shipped as
   `skills/app-brief/specs/`).
@@ -55,8 +56,8 @@ New in this package:
   [docs/AUTHORIZATION.md](docs/AUTHORIZATION.md), and this file.
 - The read-only review build under `review/`: the private
   `dsh-rev-eng-review` manifest, its bundle patch with the read-only REA row,
-  its README, and `review/rea-6.8.0-surface.json`. The snapshot is a vendored
-  copy of the `rea-agents@6.8.0` per-tool effect audit and schema sizes, used
+  its README, and `review/rea-7.0.0-surface.json`. The snapshot is a vendored
+  copy of the `rea-agents@7.0.0` per-tool effect audit and schema sizes, used
   offline to derive and check the allow list; its source digests are recorded
   in the file. It contains no REA code.
 - `scripts/review-surface.mjs` and `scripts/build-review-pack.mjs`, plus
@@ -97,7 +98,7 @@ Adapted for dsh:
   directory that dsh prints when it loads a skill.
 - `CLAUDE.md` file conventions became `AGENTS.md`.
 - Client-specific setup, registration, approval, and computer-use instructions
-  became dsh-native; for REA, dsh's official 6.8.0 client support replaced the
+  became dsh-native; for REA, dsh's official 7.0.0 client support replaced the
   other clients' setup flows.
 - Frontmatter was flattened to the dsh subset and non-shipped keys were dropped.
 - BAMA's flat layout required re-pointing cross-skill links; `specs/` moved

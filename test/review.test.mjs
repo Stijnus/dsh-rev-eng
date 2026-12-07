@@ -58,18 +58,18 @@ async function reviewInputs() {
 test('review surface validator passes on the committed inputs', () => {
   const result = runScript('scripts/review-surface.mjs', [])
   assert.equal(result.status, 0, result.stderr)
-  assert.match(result.stdout, /review surface OK: 28 of 115 read-only tools mounted/)
+  assert.match(result.stdout, /review surface OK: 41 of 118 read-only tools mounted/)
 })
 
 test('vendored effect audit is pinned and internally consistent', async () => {
   const { snapshot } = await reviewInputs()
   assert.equal(snapshot.source.package, 'rea-agents')
-  assert.equal(snapshot.source.version, '6.8.0')
+  assert.equal(snapshot.source.version, '7.0.0')
   assert.match(snapshot.source.auditSha256, /^[a-f0-9]{64}$/)
   assert.match(snapshot.source.catalogSha256, /^[a-f0-9]{64}$/)
-  assert.equal(snapshot.source.toolCount, 229)
-  assert.equal(Object.keys(snapshot.tools).length, 229)
-  assert.equal(snapshot.selected.length, 115)
+  assert.equal(snapshot.source.toolCount, 274)
+  assert.equal(Object.keys(snapshot.tools).length, 274)
+  assert.equal(snapshot.selected.length, 118)
   assert.deepEqual(snapshot.rule.externalEffectFlags, [...EXTERNAL_EFFECT_FLAGS])
 })
 
@@ -140,7 +140,7 @@ test('the review patch pins the snapshot version and mounts one MCP row', async 
 test('the authorization document lists exactly the mounted tools', async () => {
   const { patch, doc } = await reviewInputs()
   const documented = [...doc.matchAll(/^\| `([a-z0-9_]+)` \|/gm)].map(match => match[1])
-  assert.equal(documented.length, 28, 'the mounted-tools table has one row per tool')
+  assert.equal(documented.length, 41, 'the mounted-tools table has one row per tool')
   assert.deepEqual([...documented].sort(), readAllowList(patch))
   for (const flag of EXTERNAL_EFFECT_FLAGS) {
     assert.ok(doc.includes(`\`${flag}\``), `docs/AUTHORIZATION.md must name ${flag}`)
@@ -172,7 +172,7 @@ test('a dry-run stage contains one skill and no installer', async () => {
   assert.equal(before.status, 0, before.stderr)
   const staged = before.stdout.split('\n').filter(line => line.startsWith('  ')).map(line => line.trim())
   assert.ok(staged.includes('docs/AUTHORIZATION.md'))
-  assert.ok(staged.includes('surface/rea-6.8.0-surface.json'))
+  assert.ok(staged.some(path => /^surface\/rea-\d+\.\d+\.\d+-surface\.json$/.test(path)))
   assert.equal(staged.filter(path => path.startsWith('skills/') && path.endsWith('/SKILL.md')).length, 1)
   for (const path of staged) {
     assert.doesNotMatch(path, /^scripts\//, `staged build must not ship ${path}`)
@@ -182,14 +182,14 @@ test('a dry-run stage contains one skill and no installer', async () => {
 
 test('the review surface check rejects a widened allow list', async () => {
   const { patch, snapshot } = await reviewInputs()
-  const widened = patch.replace('            - compare_artifacts\n', '            - compare_artifacts\n            - open_binary\n')
+  const widened = patch.replace('            - compare_bundles\n', '            - compare_bundles\n            - open_binary\n')
   const result = checkSurface({ path: 'in-memory', document: snapshot }, widened)
   assert.ok(result.problems.some(problem => problem.includes('open_binary')), 'open_binary must be rejected')
 })
 
 test('the review surface check rejects a drift in maxTools', async () => {
   const { patch, snapshot } = await reviewInputs()
-  const drifted = patch.replace(/maxTools: \d+/, 'maxTools: 29')
+  const drifted = patch.replace(/maxTools: \d+/, 'maxTools: 42')
   const result = checkSurface({ path: 'in-memory', document: snapshot }, drifted)
   assert.ok(result.problems.some(problem => problem.includes('maxTools')))
 })
@@ -197,6 +197,6 @@ test('the review surface check rejects a drift in maxTools', async () => {
 test('the checkout does not ship the review snapshot outside review/', async () => {
   const entries = await readdir(join(ROOT, 'docs'))
   assert.equal(entries.filter(entry => entry.endsWith('-surface.json')).length, 0)
-  const snapshotStat = await stat(join(REVIEW_DIR, 'rea-6.8.0-surface.json'))
+  const snapshotStat = await stat(join(REVIEW_DIR, 'rea-7.0.0-surface.json'))
   assert.ok(snapshotStat.size > 10_000, 'the vendored audit must contain every tool entry')
 })

@@ -26,11 +26,11 @@ DeepSeek Harness bundle, plus two optional overlays:
 | `skills/` | 23 Markdown skill definitions and their reference files, scripts, templates, and example specs |
 | `src/` | about 200 dependency-free lines that register a skill provider over `skills/` |
 | `cordis.patch.yml` | the bundle layer: one row that mounts that provider |
-| `patches/rea-mcp.yml` | an optional overlay that mounts the REA MCP server with all 229 tools |
+| `patches/rea-mcp.yml` | an optional overlay that mounts the REA MCP server with all 274 tools |
 | `review/` | the read-only review build documented in section 9 |
 
 The REA skill text and reference guides are upstream content from
-[`morluto/rea`](https://github.com/morluto/rea) at `rea-agents@6.8.0`; the BAMA
+[`morluto/rea`](https://github.com/morluto/rea) at `rea-agents@7.0.0`; the BAMA
 skills are from [`daveebbelaar/bama`](https://github.com/daveebbelaar/bama) at
 `1.0.0`. [PROVENANCE.md](../PROVENANCE.md) records the pinned commits and the
 adaptation rules. REA's own responsible-use disclaimer is reproduced verbatim
@@ -44,8 +44,8 @@ Each layer is separate. Installing one does not install the next.
 | --- | --- | --- | --- | --- |
 | **L1 skills** | Markdown bodies plus their reference files, templates, and helper scripts | Tell an agent how to work: which tools to call, in what order, what evidence to keep | Execute anything itself; reach the network; read or write files on its own | The bundle is installed |
 | **L2 plugin** | `rev-eng-skills`, the skill provider | Read `skills/` inside its own package directory and serve the catalog to the skill registry | Network access, subprocesses, writes outside its package, credential access | The bundle is installed |
-| **L3 full REA mount** | `patches/rea-mcp.yml` or REA's own `rea setup --client dsh` | All 229 REA tools: static analysis, decompilation, debuggers, Frida, browser capture, device operations | Anything the selected tool is not declared to do; anything your OS user cannot do | You add the row explicitly |
-| **L4 review mount** | `review/cordis.patch.yml` | 28 tools that read an artifact or retained Evidence and return facts | Launch a process, write a file, open a network connection, change a device, execute target code | You install the review build explicitly |
+| **L3 full REA mount** | `patches/rea-mcp.yml` or REA's own `rea setup --client dsh` | All 274 REA tools: static analysis, decompilation, debuggers, Frida, browser capture, device operations | Anything the selected tool is not declared to do; anything your OS user cannot do | You add the row explicitly |
+| **L4 review mount** | `review/cordis.patch.yml` | 41 tools that read an artifact or retained Evidence and return facts | Launch a process, write a file, open a network connection, change a device, execute target code | You install the review build explicitly |
 
 The practical consequence: after `dsh plugin add dsh-rev-eng`, the model has
 instructions, not powers. What it can then do is exactly what the harness
@@ -72,7 +72,7 @@ Installing the bundle:
 
 Adding the REA mount, by contrast:
 
-- starts a local Node child process (`npx -y rea-agents@6.8.0 mcp`) under the
+- starts a local Node child process (`npx -y rea-agents@7.0.0 mcp`) under the
   harness, which may download the package on first use;
 - registers its tools in the session;
 - may launch local analysis tools on demand (Ghidra, Hopper, JADX, apktool,
@@ -121,7 +121,7 @@ model-provider policies, and account resale. Those apply here unchanged. See
 | Operation | Who decides | What changes |
 | --- | --- | --- |
 | Installing the bundle or the review build | You, in the Plugins UI or CLI | One profile dependency and one or two config rows |
-| Mounting the full 229-tool REA row | You, explicitly | A local MCP child process and the session tool list |
+| Mounting the full 274-tool REA row | You, explicitly | A local MCP child process and the session tool list |
 | Installing an analysis engine (Ghidra, Hopper, JADX, …) | You, separately | Your machine; the skills never install engines on their own |
 | Executing a target, attaching a debugger or Frida | You, per session and per target | The target process, memory, files, and possibly the network |
 | Device operations (`adb` install, start, stop, push) | You, per device | The device |
@@ -187,7 +187,7 @@ dsh plugin --profile web add /absolute/path/to/dist/dsh-rev-eng-review-0.1.0.tgz
 ```
 
 It contains the REA skill, the same skill provider, and one REA MCP row whose
-`toolPolicy.allow` lists 28 read-only tools. BAMA and the installers are
+`toolPolicy.allow` lists 41 read-only tools. BAMA and the installers are
 excluded: BAMA compiles and runs apps, and the installers are a second install
 channel this build does not need.
 
@@ -204,12 +204,12 @@ of these are false:
 bookkeeping, which every analysis tool performs and which never leaves the
 harness session.
 
-At `rea-agents@6.8.0` the audit covers 229 tools; 115 satisfy the rule. The
-review row mounts 28 of those 115 — the file-level inspectors, comparison
-tools, and Evidence readers that need no opened binary or analysis engine. The
-other 87 are read-only but need an active provider session (decompilers, xref
-readers, navigation), so they would fail closed in a build that never opens a
-target.
+At `rea-agents@7.0.0` the audit covers 274 tools; 118 satisfy the rule. The
+review row mounts 41 of those 118 — the file-level inspectors, comparison
+tools, packaging and firmware readers, and Evidence readers that need no opened
+binary or analysis engine. The other 77 are read-only but need an active
+provider session (decompilers, xref readers, navigation), so they would fail
+closed in a build that never opens a target.
 
 ### Mounted tools
 
@@ -218,34 +218,47 @@ artifact (or retained Evidence) and returns facts.
 
 | Tool | Reads |
 | --- | --- |
-| `compare_artifacts` | two artifact inventories |
 | `compare_bundles` | two Evidence bundles |
 | `get_evidence_bundle` | the session's retained Evidence |
+| `guided_workflows` | REA's installed guided workflows |
 | `inspect_analysis_settings` | editable runtime admission settings |
+| `inspect_api_contract` | a local OpenAPI or GraphQL schema |
 | `inspect_apk_signature` | an APK's signing blocks and certificates |
 | `inspect_apple_ips` | a local Apple `.ips` crash report |
+| `inspect_binary_hardening` | ELF/PE/Mach-O hardening declarations |
 | `inspect_byte_entropy` | byte entropy of one local file |
+| `inspect_deb_package` | a Debian `.deb` package |
 | `inspect_desktop_application` | a desktop app directory's runtime hints |
 | `inspect_devicetree` | a flattened devicetree blob |
 | `inspect_electron_fuses` | packaged Electron fuse state |
+| `inspect_elf_dependencies` | ELF load-time dynamic dependencies |
 | `inspect_elf_notes` | ELF `PT_NOTE`/`SHT_NOTE` tables |
+| `inspect_elf_unwind_ranges` | ELF `.eh_frame` unwind ranges |
 | `inspect_erlang_beam` | an Erlang BEAM file |
 | `inspect_go_binary` | embedded Go build metadata |
-| `inspect_keyed_archive` | a Foundation keyed archive |
 | `inspect_kernel_module` | an ELF kernel module |
+| `inspect_keyed_archive` | a Foundation keyed archive |
+| `inspect_macho_function_starts` | Mach-O function-start tables |
 | `inspect_managed_artifact` | a PE/CLI assembly's identity and inventory |
 | `inspect_managed_native_boundaries` | managed P/Invoke declarations |
 | `inspect_model_artifact` | GGUF/safetensors metadata |
 | `inspect_native_exports` | PE/ELF export tables |
+| `inspect_nuget_nupkg` | a NuGet package |
+| `inspect_oci_image_layout` | an OCI image layout |
 | `inspect_pe_certificates` | PE certificate directory |
 | `inspect_pe_imports` | PE imports and delay-loads |
 | `inspect_pe_load_config` | PE TLS callbacks and load config |
+| `inspect_pe_overlay` | data appended after a PE image |
 | `inspect_pe_resources` | PE resource tree |
 | `inspect_python_pyc` | a CPython `.pyc` file |
 | `inspect_rust_binary` | cargo-auditable dependency metadata |
+| `inspect_uefi_nvram` | a UEFI variable store |
+| `inspect_v8_code_cache` | a V8 code cache |
+| `inspect_vsix_package` | a VS Code extension package |
 | `list_unknowns` | tracked residual questions |
 | `match_native_functions` | two function inventories |
-| `open_bundle_resources` | an app bundle's resource directories |
+| `read_guidance_section` | one installed guidance section |
+| `search_guidance` | installed guidance by query |
 
 ### How the table is enforced
 
@@ -257,21 +270,21 @@ verifies that every mounted tool is inside the derived read-only set, that the
 patch pins the same REA version as the vendored snapshot, and that the schema
 budget keeps at least 10% headroom.
 
-At `rea-agents@6.8.0`:
+At `rea-agents@7.0.0`:
 
 | Measure | Value |
 | --- | --- |
-| Tools in the server | 229 |
+| Tools in the server | 274 |
 | Tools excluded by the rule | 114 |
-| Tools still read-only after the rule | 115 |
-| Tools mounted by the review build | 28 |
-| Measured schema bytes of the mount | 452,374 (about 442 KiB) |
-| Schema cap in the row | 786,432 (768 KiB) |
-| Measured schema bytes of the full mount | about 3.31 MiB |
+| Tools still read-only after the rule | 118 |
+| Tools mounted by the review build | 41 |
+| Measured schema bytes of the mount | 67,629 (about 66 KiB) |
+| Schema cap in the row | 131,072 (128 KiB) |
+| Measured schema bytes of the full catalog | 454,042 (about 443 KiB) |
 
-Excluded by the rule, with the declared effects that exclude them: 30 tools
-mutate the target, 84 launch a process, 58 access the network, 51 write files,
-16 execute foreign code (Frida, GDB, Rizin, Cutter, and the scenario capturers),
+Excluded by the rule, with the declared effects that exclude them: 31 tools
+mutate the target, 123 launch a process, 99 access the network, 91 write files,
+22 execute foreign code (Frida, GDB, Rizin, Cutter, and the scenario capturers),
 and 6 mutate a device (`install_adb_package`, `push_adb_file`,
 `start_adb_activity`, `start_adb_app`, `stop_adb_app`,
 `uninstall_adb_package`). A tool can appear in more than one count.
@@ -283,7 +296,7 @@ implementation, so a tool that misdeclared its effects would slip through. That
 is why the build also ships the audit snapshot with digests, the derivation
 script, and the tests: a reviewer can re-derive the set, diff it against a
 different REA version, or audit the specific tools mounted. It also does not
-constrain the full 229-tool mount — that surface is unchanged and documented
+constrain the full 274-tool mount — that surface is unchanged and documented
 above.
 
 ### Widening the surface

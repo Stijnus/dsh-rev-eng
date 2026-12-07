@@ -703,3 +703,67 @@ DSH_HOME=<repo>/.dsh-test/review-home dsh --profile web --port 0 --no-open
   re-derive the set or audit the 28 mounted tools directly.
 - The live check proves the client accepted the surface; it did not call each
   of the 28 tools against a sample artifact.
+
+## Addendum (2026-12-07): 0.2.0 — REA 7.0.0 and BAMA 1.1.1
+
+Executed on `release/0.2.0`, in the same isolated `DSH_HOME` pattern as the gate.
+
+### Upstream refresh
+
+| Pack | Was | Now | Pin |
+| --- | --- | --- | --- |
+| REA | 6.8.0, skill v49, 229 tools | 7.0.0, skill v63, 274 tools | `fc6867c5145d81031fe7637a56b75e4b720f20c9` |
+| BAMA | 1.0.0 | 1.1.1 | `22dc792ea040a35270c219c669f626594267aa1f` |
+
+The adapted REA tree was refreshed with a three-way merge (ours = adapted
+6.8.0, base = upstream 6.8.0, theirs = upstream 7.0.0): five files needed
+conflict resolution, four merged cleanly, and `references/desktop-build.md` is
+new. The BAMA tree merged 81 files cleanly and added
+`skills/mac-design/app-shell.md`; the merge re-introduced the 21
+`agents/openai.yaml` files and `new-mac-app/template/CLAUDE.md`, which were
+dropped again as in 1.0.0 (the template keeps `AGENTS.md`).
+
+Upstream 7.0.0 added client-specific sections that have no dsh equivalent: the
+"REA installed as a client plugin" section in
+`references/connection-and-recovery.md` (Claude Code, Codex, Cursor
+Marketplace) became "Skill bundle versus MCP registration", and the
+`agent-env run --agent claude-code` example now uses `<agent-id>`.
+
+### Read-only review build
+
+- `scripts/review-surface.mjs` now accepts both audit shapes: the single
+  `TOOL_EFFECTS` export in 6.x and the per-family `*_TOOL_CONTRACTS` arrays
+  from 7.0.0 on. The snapshot records the contracts tree digest for the latter.
+- 274 tools, 118 read-only by the rule (was 115 of 229), 41 mounted (was 28).
+  Two previously mounted tools left the read-only set in 7.0.0:
+  `compare_artifacts` and `open_bundle_resources` now declare filesystem,
+  process or network effects, so they are excluded.
+- Measured schema cost: 67,629 bytes for the 41 tools (cap 131,072). The full
+  274-tool catalog measures 454,042 bytes.
+- `node scripts/review-surface.mjs --check` → `review surface OK: 41 of 118
+  read-only tools mounted, 67629 measured schema bytes`.
+- Built tarball: `dsh-rev-eng-review-0.2.0.tgz`, 21 files, 123.3 KiB. Installed
+  into an isolated `DSH_HOME`; `dsh web` booted, the composed row shows
+  `serverName: rea-review`, `rea-agents@7.0.0`, `maxTools: 41`,
+  `maxSchemaBytes: 131072`, and the `rea-agents@7.0.0 mcp` child started with no
+  `mcp-client(rea-review)` diagnostics and no activation warnings.
+
+### Gate results
+
+- `npm test`: 22 tests, 22 pass.
+- `npm run lint:skills`: 23 skills, 120 relative links, 0 errors.
+- `./verification/verify.sh --full`: **26 passed, 0 failed**, including the live
+  boot and the REA MCP child connection (`rea-agents@7.0.0`).
+- The gate's MCP child check no longer hardcodes a REA version: it matches
+  `rea-agents@<version> mcp`, so an upstream bump cannot silently skip the
+  check.
+
+### Limits
+
+- The effective upstream skill revision is recorded in
+  `notes/rea-adaptations.md`; it is not shipped in the skill frontmatter because
+  the dsh flat frontmatter subset cannot carry `metadata.version`.
+- The 7.0.0 desktop-build guide depends on a Linux host with Docker, agentenv
+  and REA's packed runtime. Only its text adaptation was verified here; the
+  build-computer flow itself was not exercised.
+

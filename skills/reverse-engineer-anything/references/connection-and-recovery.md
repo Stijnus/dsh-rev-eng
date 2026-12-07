@@ -22,7 +22,7 @@ and CLI fallback are detailed in [the dsh harness guide](dsh-harness.md).
 | Missing, malformed or stale registration                        | Prepare a scoped setup plan with `rea setup --client dsh`; apply only authorized changes. Setup writes the row into the home patch and preserves unrelated patches and caller-owned config fields.                                                                                                                                                                                                                                                                                                                                                                                      |
 | MCP connection dropped or REA could not start                   | If the connection drops, retry that call once only when it is safe to repeat or known not to have started. If it may already have changed the target, or the same failure returns, tell the user REA's connection failed and ask them to restart the dsh session or app. If REA could not start its connection, retry once, then tell the user and ask them to restart the dsh session or app. Do not retry a startup failure that returns the same unchanged result. Run `rea doctor --client dsh` when REA could not start or tools stay missing after restart. Doctor cannot restore a live connection by itself. |
 | An approval request was denied                                  | The dsh approval policy rejected the call before REA executed it. Do not install an engine or re-register to solve this host-policy decision. See the approval section below.                                                                                                                                                                                                                                                                                                                                                                                                          |
-| REA returns `provider_unavailable` or an unavailable tool entry | Read that operation's provider diagnostics or `binary_session.result.tool_availability`. Expand each group's tool names and inherit the shared client requirements unless overridden. Use the operation's availability, reason, and remediation; a complete tool catalog does not imply every operation is available.                                                                                                                                                                                                                                                                   |
+| REA returns `provider_unavailable` or an unavailable tool entry | Read that operation's provider diagnostics or `binary_session.result.tool_availability`. Expand each group's tool names and inherit the shared client requirements unless overridden. Use the operation's availability, reason, and remediation; a complete tool catalog does not imply every operation is available. Request `{"detail": "complete"}` only for provider diagnostics.                                                                                                                                                                                                                                                                   |
 | `rea` is missing in a child shell, or Node is incompatible      | Inspect the actual shell PATH and launcher/runtime. A prefix installation may be absent from a login shell's PATH; this does not establish a broken MCP registration.                                                                                                                                                                                                                                                                                                                                                                                                                  |
 
 dsh is a REA-supported client: setup writes one `rea-mcp` row into
@@ -116,13 +116,24 @@ is not a recommendation to change it. Do not invent a setting. Host memory and
 - Capacity, when the result is `resource_constraint` and `retryable` is true:
   wait for the active admission to finish, then retry within the reported
   limits. Do not restart REA to free the slot.
-- `configuration_invalid`: correct the named setting in the environment that
-  starts REA (the row's `config.env`, or the shell that launches the CLI), then
-  restart REA. Run `rea doctor --client dsh` to see the
-  `runtime-configuration:` check. Re-run `rea setup --client dsh` when the
-  registration must carry the new setting, then restart the harness.
+- `configuration_invalid`: when the error reports `update_mode: "runtime"`,
+  call `update_analysis_settings` for that setting. When it reports
+  `update_mode: "parameter"`, change that call's argument; the setter does not
+  accept it. Otherwise correct the named setting in the environment that starts
+  REA (the row's `config.env`, or the shell that launches the CLI) and start REA
+  again. Run `rea doctor --client dsh` to see the `runtime-configuration:`
+  check. Re-run `rea setup --client dsh` when the registration must carry the
+  new setting, then restart the harness.
 - `invalid_request`: correct the reported fields from the current schema. Do
   not repeat the unchanged call.
+
+## Skill bundle versus MCP registration
+
+Installing this pack adds the skill through the bundle; it does not register an
+MCP server. A skill copy alone never explains missing `mcp__rea__*` tools: check
+the row first. The bundle and the row have different owners, so removing or
+disabling one does not change the other. Repair only the row that exists, and
+never add a second `rea` row to compensate for a missing skill copy.
 
 ## Repair registration when needed
 

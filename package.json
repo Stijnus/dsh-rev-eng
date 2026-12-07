@@ -1,6 +1,6 @@
 {
   "name": "dsh-rev-eng",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Reverse engineer anything and build any Mac app: REA and BAMA agent skills, packaged as a DeepSeek Harness plugin bundle.",
   "license": "MIT",
   "type": "module",

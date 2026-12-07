@@ -22,7 +22,7 @@
 
 import { createHash } from 'node:crypto'
 import { readdir, readFile, writeFile } from 'node:fs/promises'
-import { join, resolve } from 'node:path'
+import { join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)))
@@ -146,6 +146,87 @@ async function sha256(path) {
 }
 
 /**
+ * Hash one file or a directory tree of JavaScript modules.
+ * @param {string} path - absolute file or directory
+ * @returns {Promise<string>} lowercase hex SHA-256
+ */
+async function sha256Tree(path) {
+  const { stat } = await import('node:fs/promises')
+  if ((await stat(path)).isFile()) return sha256(path)
+  const files = []
+  async function walk(dir) {
+    const entries = await (await import('node:fs/promises')).readdir(dir, { withFileTypes: true })
+    for (const entry of entries.sort((left, right) => left.name.localeCompare(right.name))) {
+      const child = join(dir, entry.name)
+      if (entry.isDirectory()) await walk(child)
+      else if (entry.isFile()) files.push(child)
+    }
+  }
+  await walk(path)
+  const lines = []
+  for (const file of files) lines.push(`${relative(path, file).split(sep).join('/')}:${await sha256(file)}`)
+  return createHash('sha256').update(lines.join('\n')).digest('hex')
+}
+
+/**
+ * Load per-tool effect declarations from an extracted package.
+ *
+ * REA 6.x exports one `TOOL_EFFECTS` record from dist/contracts/toolEffects.js.
+ * REA 7.x splits the audit across `*_TOOL_CONTRACTS` arrays, so every module in
+ * dist/contracts is imported and its contract arrays are merged by tool name.
+ * The catalog tool list bounds the result: a catalog tool without a contract is
+ * an error, not a silent omission.
+ *
+ * @param {string} contractsDir - absolute dist/contracts directory
+ * @param {string[]} catalogNames - every MCP tool name the catalog advertises
+ * @returns {Promise<{path: string, digest: string, effects: Record<string, object>}>} audit
+ */
+async function loadEffects(contractsDir, catalogNames) {
+  const single = join(contractsDir, 'toolEffects.js')
+  const { stat } = await import('node:fs/promises')
+  if ((await stat(single)).isFile()) {
+    const module = await import(pathToFileURL(single).href)
+    if (module.TOOL_EFFECTS !== undefined && typeof module.TOOL_EFFECTS === 'object') {
+      return { path: single, digest: await sha256(single), effects: module.TOOL_EFFECTS }
+    }
+  }
+  const { readdir } = await import('node:fs/promises')
+  const files = []
+  async function walk(dir) {
+    for (const entry of (await readdir(dir, { withFileTypes: true })).sort((left, right) => left.name.localeCompare(right.name))) {
+      const child = join(dir, entry.name)
+      if (entry.isDirectory()) await walk(child)
+      else if (entry.isFile() && entry.name.endsWith('.js')) files.push(child)
+    }
+  }
+  await walk(contractsDir)
+  const effects = {}
+  const skipped = []
+  for (const file of files) {
+    let module
+    try {
+      module = await import(pathToFileURL(file).href)
+    } catch (error) {
+      skipped.push(`${relative(contractsDir, file)}: ${error.message}`)
+      continue
+    }
+    for (const value of Object.values(module)) {
+      if (!Array.isArray(value)) continue
+      for (const entry of value) {
+        if (entry === null || typeof entry !== 'object') continue
+        if (typeof entry.name !== 'string' || typeof entry.effects !== 'object' || entry.effects === null) continue
+        effects[entry.name] = entry.effects
+      }
+    }
+  }
+  const missing = catalogNames.filter(name => effects[name] === undefined)
+  if (missing.length > 0) {
+    throw new Error(`no effect contract for catalog tools: ${missing.join(', ')}${skipped.length > 0 ? ` (skipped modules: ${skipped.join('; ')})` : ''}`)
+  }
+  return { path: contractsDir, digest: await sha256Tree(contractsDir), effects }
+}
+
+/**
  * Build a snapshot object from an extracted rea-agents package.
  * @param {string} packageDir - package root
  * @returns {Promise<object>} snapshot document
@@ -153,16 +234,13 @@ async function sha256(path) {
 export async function snapshotFromPackage(packageDir) {
   const dir = resolve(packageDir)
   const manifest = JSON.parse(await readText(join(dir, 'package.json')))
-  const auditPath = join(dir, 'dist/contracts/toolEffects.js')
+  const contractsDir = join(dir, 'dist/contracts')
   const catalogPath = join(dir, 'dist/mcp-catalog.json')
-  const auditModule = await import(pathToFileURL(auditPath).href)
-  const audit = auditModule.TOOL_EFFECTS
-  if (audit === undefined || typeof audit !== 'object') {
-    throw new Error(`${auditPath} does not export TOOL_EFFECTS`)
-  }
   const catalog = JSON.parse(await readText(catalogPath))
+  const audit = await loadEffects(contractsDir, catalog.tools.map(tool => tool.name))
+  const auditPath = audit.path
   const byName = new Map(catalog.tools.map(tool => [tool.name, tool]))
-  const names = Object.keys(audit).sort()
+  const names = Object.keys(audit.effects).sort()
   const missing = names.filter(name => !byName.has(name))
   if (missing.length > 0) {
     throw new Error(`tools missing from the catalog: ${missing.join(', ')}`)
@@ -170,19 +248,19 @@ export async function snapshotFromPackage(packageDir) {
   const tools = {}
   for (const name of names) {
     tools[name] = {
-      effects: audit[name],
+      effects: audit.effects[name],
       schemaBytes: schemaBytes(byName.get(name)),
     }
   }
-  const { readOnly } = deriveReadOnly(audit)
+  const { readOnly } = deriveReadOnly(audit.effects)
   return {
     generatedFor: 'dsh-rev-eng review package',
     source: {
       package: 'rea-agents',
       version: manifest.version,
       tarball: `https://registry.npmjs.org/rea-agents/-/rea-agents-${manifest.version}.tgz`,
-      auditPath: 'dist/contracts/toolEffects.js',
-      auditSha256: await sha256(auditPath),
+      auditPath: relative(dir, auditPath),
+      auditSha256: audit.digest,
       catalogPath: 'dist/mcp-catalog.json',
       catalogSha256: await sha256(catalogPath),
       toolCount: names.length,
