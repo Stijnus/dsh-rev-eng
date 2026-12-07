@@ -295,7 +295,7 @@ else
     assert_grep "row mounts @deepseek-ai/dsh-mcp-client" "$OVERLAY_LOG" "^  name: '@deepseek-ai/dsh-mcp-client'$"
     assert_grep "row sets serverName: rea" "$OVERLAY_LOG" '^    serverName: rea$'
     assert_grep "row uses stdio transport" "$OVERLAY_LOG" '^    transport: stdio$'
-    assert_grep "row pins rea-agents@6.8.0" "$OVERLAY_LOG" 'rea-agents@6.8.0'
+    assert_grep "row pins rea-agents@7.0.0" "$OVERLAY_LOG" 'rea-agents@7.0.0'
     assert_grep "row sets an explicit toolCallTimeoutMs" "$OVERLAY_LOG" 'toolCallTimeoutMs:'
   else
     fail "dsh --patch patches/rea-mcp.yml --dump-config exits 0" "$OVERLAY_LOG"
@@ -333,7 +333,7 @@ else
   run_ok "dsh plugin --profile $WEB_PROFILE add <repo> (isolated web profile)" "$(logfile install-web)" install_web
 
   if command -v pgrep >/dev/null 2>&1; then
-    MCP_PIDS_BEFORE="$(pgrep -f 'rea-agents@6\.8\.0 mcp' 2>/dev/null | sort | tr '\n' ' ')"
+    MCP_PIDS_BEFORE="$(pgrep -f 'rea-agents@[0-9][0-9.]* mcp' 2>/dev/null | sort | tr '\n' ' ')"
   fi
 
   BOOT_OUT="$(logfile boot-stdout)"
@@ -373,7 +373,7 @@ else
       MCP_FOUND=""
       i=0
       while [ "$i" -lt 240 ]; do
-        MCP_FOUND="$(pgrep -f 'rea-agents@6\.8\.0 mcp' 2>/dev/null | sort | tr '\n' ' ')"
+        MCP_FOUND="$(pgrep -f 'rea-agents@[0-9][0-9.]* mcp' 2>/dev/null | sort | tr '\n' ' ')"
         [ -n "$MCP_FOUND" ] && break
         kill -0 "$SERVER_PID" 2>/dev/null || break
         sleep 0.5

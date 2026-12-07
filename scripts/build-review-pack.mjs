@@ -124,7 +124,9 @@ async function inspectStage() {
   if (uniqueSkills.length !== 1 || uniqueSkills[0] !== 'reverse-engineer-anything') {
     throw new Error(`review build must ship exactly one skill, found: ${uniqueSkills.join(', ') || 'none'}`)
   }
-  for (const required of ['docs/AUTHORIZATION.md', 'docs/rea-disclaimer.md', 'cordis.patch.yml', 'surface/rea-6.8.0-surface.json']) {
+  const surface = files.find(path => /^surface\/rea-\d+\.\d+\.\d+-surface\.json$/.test(path))
+  if (surface === undefined) throw new Error('staged build is missing the REA surface snapshot')
+  for (const required of ['docs/AUTHORIZATION.md', 'docs/rea-disclaimer.md', 'cordis.patch.yml']) {
     if (!files.includes(required)) throw new Error(`staged build is missing ${required}`)
   }
   return { version: manifest.version, manifest, files }

@@ -6,7 +6,7 @@ fallback is needed. The diagnostic ladder in
 [connection and recovery](connection-and-recovery.md) applies to every failure
 described here.
 
-REA 6.8.0 (`rea-agents@6.8.0`) supports dsh as a client: its setup writes the
+REA 7.0.0 (`rea-agents@7.0.0`) supports dsh as a client: its setup writes the
 REA MCP row into dsh's own patch layer, and `rea doctor` and `rea uninstall`
 understand that row. This pack ships the adapted skill instructions, an optional
 overlay row for environments where the same setup flow should not be used, and
@@ -33,8 +33,8 @@ official registration is also a duplicate.
 Review the read-only plan first, then apply it:
 
 ```sh
-npx -y rea-agents@6.8.0 setup --client dsh --skill=false --dry-run --json
-npx -y rea-agents@6.8.0 setup --client dsh --skill=false --yes
+npx -y rea-agents@7.0.0 setup --client dsh --skill=false --dry-run --json
+npx -y rea-agents@7.0.0 setup --client dsh --skill=false --yes
 ```
 
 With a global install, the same commands start with `rea setup ...`.
@@ -87,7 +87,7 @@ yourself.
 
 ### Node version gate on setup
 
-REA 6.8.0's `setup` command hard-gates the Node version. It accepts
+REA 7.0.0's `setup` command hard-gates the Node version. It accepts
 `^22.23.4`, `^24.22.1`, or `>=26.12.1` and refuses releases such as 24.18.0 and
 24.21.0. The MCP server itself runs fine on those refused versions, so only
 setup is blocked, not the mounted row or the CLI analysis.
@@ -100,7 +100,7 @@ Options when setup reports the gate:
   where the script path is the one `command -v rea` resolves to or the package's
   `scripts/rea.mjs`.
 - Skip setup and use this pack's overlay, which needs no REA setup and no Node
-  gate: a dsh MCP row starts `npx -y rea-agents@6.8.0 mcp` directly.
+  gate: a dsh MCP row starts `npx -y rea-agents@7.0.0 mcp` directly.
 
 ## Pack overlay alternative
 
@@ -116,7 +116,7 @@ generous timeout already set. The complete content minus comments:
         serverName: rea
         transport: stdio
         command: npx
-        args: ['-y', 'rea-agents@6.8.0', 'mcp']
+        args: ['-y', 'rea-agents@7.0.0', 'mcp']
         toolCallTimeoutMs: 600000
 ```
 
@@ -144,8 +144,33 @@ is a startup or discovery failure, not a composition failure.
 
 Because the two launchers differ, keep a single REA install in play: setup
 points at the concrete node and `rea.mjs` paths it resolved, while the overlay
-resolves `npx -y rea-agents@6.8.0` again on every start. Do not switch between
+resolves `npx -y rea-agents@7.0.0` again on every start. Do not switch between
 them without removing the previous row.
+
+## Limiting the advertised tools
+
+REA 7.0.0 can register fewer tools than its full catalog. Two independent
+controls exist; both are optional and neither changes the pack overlay's
+defaults:
+
+- `rea setup --client dsh --tool-families <ids>` advertises only those tool
+  families. The ids are `direct`, `enhanced`, `native`, `artifact`, `managed`,
+  `firmware`, `uefi`, `android`, `pcap`, `flutter`, `frida`, `apktool`, `jeb`,
+  `adb`, `browser`, `electron`, `javascript-runtime`, `application` and
+  `session`. For the overlay row, the equivalent is a `REA_MCP_TOOL_FAMILIES`
+  entry under the row's `config.env`; add it only to the row, not to the
+  ambient shell. Omit it to advertise every tool.
+- `rea setup --client dsh --tool-catalog-profile hot-cold` keeps cold tools out
+  of the initial catalog and loads them on demand; it requires a client catalog
+  refresh, which in dsh means restarting the session or app. `full` advertises
+  everything. A read-only review mount can instead use the client's
+  `toolPolicy.allow` to select exact tools; see the plugin's authorization
+  document.
+
+Restart dsh after either change, then check the session's actual tool listing:
+the selected families are the ceiling, and a tool outside them is absent rather
+than failing at call time. `rea doctor --client dsh --json` reports the saved
+selection.
 
 ## Tool names and what the model sees
 
@@ -267,7 +292,7 @@ offline inspectors need no native engine.
 
 | Need | CLI through `bash` | Notes |
 | --- | --- | --- |
-| Static JavaScript tree or ASAR | `npx -y rea-agents@6.8.0 analyze-javascript-application <path> --json` | No engine; redirect JSON to a workspace file |
+| Static JavaScript tree or ASAR | `npx -y rea-agents@7.0.0 analyze-javascript-application <path> --json` | No engine; redirect JSON to a workspace file |
 | Evidence view from a saved record | `rea inspect-analysis-view <view.json>` | Build the view JSON per the evidence guides |
 | Exported evidence bundle | `rea inspect-evidence-bundle <bundle.json>` | Portable complete Evidence |
 | Native analysis | `rea analyze <path> --provider ghidra --json` | Selected provider must be installed |
@@ -275,7 +300,7 @@ offline inspectors need no native engine.
 | Environment server | `rea environment-serve <manifest.json> --evidence <capture.json>` | Serves replay or state |
 | Registration and environment check | `rea doctor --client dsh --json` | dsh row, home patch, environment and providers |
 
-Use `npx -y rea-agents@6.8.0` when no global `rea` is installed and package
+Use `npx -y rea-agents@7.0.0` when no global `rea` is installed and package
 acquisition is authorized; otherwise use `rea`. Keep output files inside the
 workspace so the sandbox can write them, and prefer `--json > file` for large
 results instead of loading them into context. The `bash` tool's own approval and

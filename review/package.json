@@ -1,8 +1,8 @@
 {
   "name": "dsh-rev-eng-review",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Read-only review build of dsh-rev-eng: the REA skill plus a 28-tool read-only REA MCP mount, for evaluating authorization boundaries.",
+  "description": "Read-only review build of dsh-rev-eng: the REA skill plus a 41-tool read-only REA MCP mount, for evaluating authorization boundaries.",
   "license": "MIT",
   "type": "module",
   "main": "src/index.js",

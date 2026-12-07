@@ -23,7 +23,7 @@ It never touches `~/.dsh` and never installs into the Electron-managed `desktop`
 - Default (offline) mode needs no network and no npm registry access.
 - `--full` needs a free loopback port and network access on its first run: it boots
   `dsh web` and lets `dsh-mcp-client` start the REA server through `npx`, which downloads
-  `rea-agents@6.8.0` once (about 13 s cold on this machine; instant once cached).
+  `rea-agents@7.0.0` once (about 13 s cold on this machine; instant once cached).
 
 ## Run it
 
@@ -47,7 +47,7 @@ The path may contain spaces; every path in the script is quoted. Examples below 
 | 1. static | package manifest | `package.json` declares `dsh.bundle.patch`, the referenced patch file exists, and `engines.dsh` is present — the three fields dsh checks when it loads a bundle. |
 | 2. install + composition | `dsh plugin --profile reveng-verify add "$ROOT"` | dsh's own plugin command (forwarding to the installation's bundled pnpm) accepts the package from an absolute local path, records it as a profile dependency and selects its bundle, in a fresh profile inside the isolated home. |
 | 2. install + composition | `dsh --profile reveng-verify --dump-config` | The profile composes: the bundle layer appears as `# == dsh-rev-eng` and inserts `- id: rev-eng-skills / name: dsh-rev-eng`. This is the same composition dsh mounts at boot, without mounting it. |
-| 3. REA MCP overlay | `dsh --profile reveng-verify --patch "$ROOT/patches/rea-mcp.yml" --dump-config` | The shipped overlay parses through the real dsh patch loader and composes a `rea-mcp` row for `@deepseek-ai/dsh-mcp-client` with `serverName: rea`, stdio, the pinned `rea-agents@6.8.0` launcher and an explicit `toolCallTimeoutMs`. |
+| 3. REA MCP overlay | `dsh --profile reveng-verify --patch "$ROOT/patches/rea-mcp.yml" --dump-config` | The shipped overlay parses through the real dsh patch loader and composes a `rea-mcp` row for `@deepseek-ai/dsh-mcp-client` with `serverName: rea`, stdio, the pinned `rea-agents@7.0.0` launcher and an explicit `toolCallTimeoutMs`. |
 | 3. REA MCP overlay | malformed-overlay negative control | A deliberately broken YAML overlay makes `--dump-config` exit non-zero. This proves the overlay-pass check above is meaningful (dsh really parses the file rather than ignoring it). |
 | 4. desktop guard | `dsh --profile desktop --dump-config` | The CLI refuses to boot/dump the `desktop` profile (`profile "desktop" is managed exclusively by the Electron application`). The check is read-only: the launcher rejects the profile name before it reads any profile file. |
 | 5. full only | `dsh plugin --profile web add "$ROOT"` then `dsh --profile web --patch patches/rea-mcp.yml --port 0 --no-open` | A real harness boot of an isolated web profile: the server URL is printed, **no plugin activation warnings** appear, `dsh-mcp-client` spawns the REA MCP server (matching child process), and both the server and the child stop on SIGTERM without leaving processes behind. |
@@ -69,7 +69,7 @@ Checks 1–4 are the default gate; check 5 only runs with `--full`.
   isolated home, not in the user's `~/.dsh`.
 - Cleanup runs on `EXIT`, `INT` and `TERM`; the booted server is SIGTERM'd, the MCP child
   is tracked to exit, and the script kills only processes it started (any pre-existing
-  `rea-agents@6.8.0 mcp` process is excluded from the check).
+  `rea-agents@7.0.0 mcp` process is excluded from the check).
 
 ## Modes
 
@@ -108,9 +108,9 @@ printed), `2` bad invocation/argument, missing `dsh` or `node`, or an unsafe
 - **`--full` stays on "waiting for the server URL"** — read the printed log path
   (use `--keep` to keep it). Typical causes: the loopback port could not be bound, or the
   npm cache cannot be written.
-- **`--full` fails the MCP child check** — run `npx -y rea-agents@6.8.0 mcp` once in a
+- **`--full` fails the MCP child check** — run `npx -y rea-agents@7.0.0 mcp` once in a
   terminal to warm/download the package; check that `npx` is on `PATH` and that the npm
-  cache directory is writable. The REA 6.8.0 package prints an `EBADENGINE` warning on
+  cache directory is writable. The REA 7.0.0 package prints an `EBADENGINE` warning on
   Node versions it does not formally support; that warning alone does not prevent the MCP
   server from starting.
 - **Lint or unit-test failures** — the package is not ready; the failing assertions name

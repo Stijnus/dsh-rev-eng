@@ -15,8 +15,8 @@ when upstream moves.
 
 | Pack | Repository | Version | Commit |
 | --- | --- | --- | --- |
-| REA | https://github.com/morluto/rea | `rea-agents@6.8.0` | `3b242491a430b3807853436bfeb9568d606169ac` |
-| BAMA | https://github.com/daveebbelaar/bama | `1.0.0` | `15356bd8ebff408222ad21395aea09bd74b15310` |
+| REA | https://github.com/morluto/rea | `rea-agents@7.0.0` | `fc6867c5145d81031fe7637a56b75e4b720f20c9` |
+| BAMA | https://github.com/daveebbelaar/bama | `1.1.1` | `22dc792ea040a35270c219c669f626594267aa1f` |
 
 ## Why an adaptation is needed
 
@@ -80,7 +80,7 @@ and by the plugin's own parser in [`src/frontmatter.js`](../src/frontmatter.js):
 
 ## REA: official dsh client support
 
-REA 6.8.0 supports dsh as a first-class client, so the adaptation makes REA's
+REA 7.0.0 supports dsh as a first-class client, so the adaptation makes REA's
 own setup the primary connection path rather than hand-writing a registration
 for some other client:
 
