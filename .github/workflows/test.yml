@@ -25,9 +25,15 @@ jobs:
           node --check src/index.js
           node --check src/frontmatter.js
           node --check scripts/lint-skills.mjs
+          node --check scripts/review-surface.mjs
+          node --check scripts/build-review-pack.mjs
       - name: Skill lint
         run: node scripts/lint-skills.mjs
       - name: Unit tests
         run: npm test
+      - name: Review surface
+        run: node scripts/review-surface.mjs --check
+      - name: Review pack stage
+        run: node scripts/build-review-pack.mjs --dry-run
       - name: Pack contents
         run: npm run pack:check
