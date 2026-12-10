@@ -1,0 +1,54 @@
+{
+  "name": "dsh-rev-eng-review",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Read-only review build of dsh-rev-eng: the REA skill plus a 41-tool read-only REA MCP mount, for evaluating authorization boundaries.",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src/",
+    "skills/",
+    "surface/",
+    "docs/",
+    "cordis.patch.yml",
+    "README.md",
+    "PROVENANCE.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "review",
+    "read-only",
+    "reverse-engineering"
+  ],
+  "author": {
+    "name": "Stijnus",
+    "url": "https://github.com/Stijnus"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Stijnus/dsh-rev-eng.git"
+  },
+  "homepage": "https://github.com/Stijnus/dsh-rev-eng#readme",
+  "bugs": {
+    "url": "https://github.com/Stijnus/dsh-rev-eng/issues"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "compatibility": {
+      "dsh": ">=0.2.1-rc.3 <0.3.0-0"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.3 <0.3.0-0",
+    "node": ">=22"
+  }
+}

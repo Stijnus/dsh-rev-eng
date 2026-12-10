@@ -1,0 +1,4261 @@
+{
+  "generatedFor": "dsh-rev-eng review package",
+  "source": {
+    "package": "rea-agents",
+    "version": "7.0.0",
+    "tarball": "https://registry.npmjs.org/rea-agents/-/rea-agents-7.0.0.tgz",
+    "auditPath": "dist/contracts",
+    "auditSha256": "cc2929f8ca2950f4149b7e553453328b20b10b1022ad74f5035b633300ed5f05",
+    "catalogPath": "dist/mcp-catalog.json",
+    "catalogSha256": "38eb1c687cededcbfbecd2a207f8b7f427d2cb53e00c381c45a4c1a30115404e",
+    "toolCount": 274
+  },
+  "rule": {
+    "version": 1,
+    "externalEffectFlags": [
+      "mutatesTarget",
+      "writesFilesystem",
+      "launchesProcess",
+      "accessesNetwork",
+      "changesUiState",
+      "mayDiscardData",
+      "executesForeignCode",
+      "mutatesDevice"
+    ],
+    "note": "A tool is read-only only when every external effect flag is false. mutatesSession is in-session Evidence bookkeeping and is not an external effect.",
+    "publicNamePrefix": "mcp__rea-review__",
+    "schemaBytesNote": "Approximate: name, description, input schema and output schema as the dsh mcp-client counts them."
+  },
+  "selected": [
+    "address_name",
+    "address_to_file_offset",
+    "build_call_path",
+    "build_reconstruction_obligation_ledger",
+    "comment",
+    "compare_application_versions",
+    "compare_bundles",
+    "compare_functions",
+    "compare_javascript_export_shapes",
+    "compare_managed_members",
+    "compare_process_captures",
+    "compare_source_to_bundle",
+    "compare_static_and_observed_endpoints",
+    "compare_wasm_interfaces",
+    "compare_web_captures",
+    "compare_web_screenshots",
+    "correlate_static_and_runtime",
+    "current_address",
+    "current_document",
+    "current_procedure",
+    "decode_interface_builder",
+    "evaluate_reconstruction_coverage",
+    "find_changed_behavior",
+    "find_xrefs_to_name",
+    "frida_session_status",
+    "gdb_session_status",
+    "get_evidence_bundle",
+    "get_navigation_context",
+    "get_objc_classes",
+    "get_objc_protocols",
+    "guided_workflows",
+    "import_evidence_bundle",
+    "import_managed_reconstruction",
+    "inline_comment",
+    "inspect_analysis_settings",
+    "inspect_analysis_view",
+    "inspect_api_contract",
+    "inspect_apk_signature",
+    "inspect_apple_ips",
+    "inspect_binary_hardening",
+    "inspect_byte_entropy",
+    "inspect_deb_package",
+    "inspect_desktop_application",
+    "inspect_devicetree",
+    "inspect_dwarf_units",
+    "inspect_electron_fuses",
+    "inspect_elf_debug_link",
+    "inspect_elf_dependencies",
+    "inspect_elf_notes",
+    "inspect_elf_unwind_ranges",
+    "inspect_erlang_beam",
+    "inspect_esp_nvs",
+    "inspect_firmware_vector_table",
+    "inspect_go_binary",
+    "inspect_gpu_code_objects",
+    "inspect_il2cpp_metadata",
+    "inspect_kernel_build_config",
+    "inspect_kernel_module",
+    "inspect_keyed_archive",
+    "inspect_labview_artifact",
+    "inspect_macho_function_starts",
+    "inspect_managed_artifact",
+    "inspect_managed_members",
+    "inspect_managed_native_boundaries",
+    "inspect_maven_gradle_metadata",
+    "inspect_model_artifact",
+    "inspect_native_data_type",
+    "inspect_native_dispatch_metadata",
+    "inspect_native_exports",
+    "inspect_native_initializers",
+    "inspect_native_instruction",
+    "inspect_native_load_image",
+    "inspect_ntfs_journal",
+    "inspect_nuget_nupkg",
+    "inspect_oci_image_layout",
+    "inspect_pe_certificates",
+    "inspect_pe_imports",
+    "inspect_pe_load_config",
+    "inspect_pe_overlay",
+    "inspect_pe_resources",
+    "inspect_pe_unwind_ranges",
+    "inspect_playwright_trace",
+    "inspect_python_pyc",
+    "inspect_rust_binary",
+    "inspect_uefi_nvram",
+    "inspect_v8_code_cache",
+    "inspect_vsix_package",
+    "inspect_windows_shortcut",
+    "list_bookmarks",
+    "list_names",
+    "list_segments",
+    "list_unknowns",
+    "match_native_functions",
+    "next_address",
+    "prev_address",
+    "procedure_info",
+    "procedure_references",
+    "project_android_application_graph",
+    "project_apple_application_graph",
+    "project_harmony_application_graph",
+    "project_managed_application_graph",
+    "read_bytes",
+    "read_guidance_section",
+    "reconcile_javascript_runtime",
+    "record_build_consent",
+    "record_unknown",
+    "resolve_native_call_targets",
+    "rizin_debug_session_status",
+    "search_bytes",
+    "search_guidance",
+    "trace_application_feature",
+    "trace_dylib_resolution",
+    "trace_javascript_semantics",
+    "update_analysis_settings",
+    "update_unknown",
+    "verify_managed_native_boundaries",
+    "verify_reconstruction",
+    "verify_unknown_resolution"
+  ],
+  "tools": {
+    "act_on_build_computer": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": true,
+        "changesUiState": true,
+        "mayDiscardData": false,
+        "executesForeignCode": true,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 2808
+    },
+    "address_name": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 450
+    },
+    "address_to_file_offset": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 821
+    },
+    "analyze_function": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": true,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1148
+    },
+    "analyze_javascript_application": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 4666
+    },
+    "analyze_swift_types": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 723
+    },
+    "analyze_web_bundle": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 5580
+    },
+    "annotate_native_function": {
+      "effects": {
+        "mutatesTarget": true,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": true,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1372
+    },
+    "audit_release_exposure": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 900
+    },
+    "batch_decompile": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": true,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1428
+    },
+    "binary_overview": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 585
+    },
+    "binary_session": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": false,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 64189
+    },
+    "build_call_path": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1955
+    },
+    "build_reconstruction_obligation_ledger": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 919
+    },
+    "capture_adb_screen": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 592
+    },
+    "capture_browser_scenario": {
+      "effects": {
+        "mutatesTarget": true,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": true,
+        "mayDiscardData": true,
+        "executesForeignCode": true,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 4159
+    },
+    "capture_electron_scenario": {
+      "effects": {
+        "mutatesTarget": true,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": true,
+        "mayDiscardData": true,
+        "executesForeignCode": true,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 2477
+    },
+    "capture_native_ui_scenario": {
+      "effects": {
+        "mutatesTarget": true,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": true,
+        "mayDiscardData": true,
+        "executesForeignCode": true,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 1966
+    },
+    "capture_process_scenario": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": true,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 3419
+    },
+    "capture_web_screenshot": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 698
+    },
+    "check_build_task": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": true,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 2566
+    },
+    "close_binary": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": false,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": true,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 1176
+    },
+    "close_build_computer": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": true,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 705
+    },
+    "close_frida_session": {
+      "effects": {
+        "mutatesTarget": true,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": true,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 684
+    },
+    "close_gdb_session": {
+      "effects": {
+        "mutatesTarget": true,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": true,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 933
+    },
+    "close_rizin_debug_session": {
+      "effects": {
+        "mutatesTarget": true,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": true,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1064
+    },
+    "collect_adb_bugreport": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 651
+    },
+    "comment": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 377
+    },
+    "compare_application_versions": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1738
+    },
+    "compare_artifacts": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1250
+    },
+    "compare_bundles": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1014
+    },
+    "compare_functions": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1331
+    },
+    "compare_javascript_export_shapes": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1640
+    },
+    "compare_managed_members": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1542
+    },
+    "compare_process_captures": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1336
+    },
+    "compare_source_to_bundle": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1314
+    },
+    "compare_static_and_observed_endpoints": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 3930
+    },
+    "compare_wasm_interfaces": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1647
+    },
+    "compare_web_captures": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 3372
+    },
+    "compare_web_screenshots": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 981
+    },
+    "correlate_static_and_runtime": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 2386
+    },
+    "current_address": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 357
+    },
+    "current_document": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 226
+    },
+    "current_procedure": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 321
+    },
+    "cutter_command": {
+      "effects": {
+        "mutatesTarget": true,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": true,
+        "mayDiscardData": false,
+        "executesForeignCode": true,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 1181
+    },
+    "decode_android_resources": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 3670
+    },
+    "decode_interface_builder": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1203
+    },
+    "decode_signal_recording": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1536
+    },
+    "decompile_all": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": true,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 1379
+    },
+    "decompile_jeb_item": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 631
+    },
+    "define_native_data_types": {
+      "effects": {
+        "mutatesTarget": true,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 872
+    },
+    "demangle_swift": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 614
+    },
+    "discover_webmcp_tools": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 800
+    },
+    "evaluate_reconstruction_coverage": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": false,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 842
+    },
+    "execute_rizin_command": {
+      "effects": {
+        "mutatesTarget": true,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": true,
+        "executesForeignCode": true,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 2105
+    },
+    "export_build_environment": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": true,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 2513
+    },
+    "export_environment_bundle": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": false,
+        "writesFilesystem": true,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 1832
+    },
+    "export_evidence_bundle": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": false,
+        "writesFilesystem": true,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": true,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 470
+    },
+    "export_web_scripts": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 1067
+    },
+    "extract_artifact": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 6158
+    },
+    "extract_firmware": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 1406
+    },
+    "extract_uefi_firmware": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 4416
+    },
+    "find_changed_behavior": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1102
+    },
+    "find_xrefs_to_name": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1070
+    },
+    "frida_session_status": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 913
+    },
+    "gdb_console": {
+      "effects": {
+        "mutatesTarget": true,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": true,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 1428
+    },
+    "gdb_session_status": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": false,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 647
+    },
+    "get_call_graph": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1389
+    },
+    "get_evidence_bundle": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": false,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1968
+    },
+    "get_navigation_context": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 464
+    },
+    "get_objc_classes": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 488
+    },
+    "get_objc_protocols": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 229
+    },
+    "goto_address": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": true,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 564
+    },
+    "guided_workflows": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": false,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 542
+    },
+    "identify_flutter_build": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1282
+    },
+    "import_evidence_bundle": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 571
+    },
+    "import_managed_reconstruction": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 2562
+    },
+    "inline_comment": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 393
+    },
+    "inspect_adb_client": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 401
+    },
+    "inspect_adb_device": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 622
+    },
+    "inspect_adb_display": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 543
+    },
+    "inspect_adb_package": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 723
+    },
+    "inspect_adb_window": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 648
+    },
+    "inspect_address_context": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 694
+    },
+    "inspect_analysis_settings": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": false,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1951
+    },
+    "inspect_analysis_view": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 2308
+    },
+    "inspect_android_class": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 2504
+    },
+    "inspect_android_jni_bindings": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 4593
+    },
+    "inspect_android_method": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1094
+    },
+    "inspect_android_package": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 2854
+    },
+    "inspect_api_contract": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1731
+    },
+    "inspect_apk_signature": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 2905
+    },
+    "inspect_apktool_client": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 391
+    },
+    "inspect_apple_ips": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1275
+    },
+    "inspect_artifact": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 6092
+    },
+    "inspect_asset_catalog": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 615
+    },
+    "inspect_binary_hardening": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 968
+    },
+    "inspect_binary_layout": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 2062
+    },
+    "inspect_byte_entropy": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1863
+    },
+    "inspect_dart_aot": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1842
+    },
+    "inspect_deb_package": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1468
+    },
+    "inspect_desktop_application": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1128
+    },
+    "inspect_devicetree": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1869
+    },
+    "inspect_dwarf_units": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1438
+    },
+    "inspect_electron_fuses": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 749
+    },
+    "inspect_electron_page": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1087
+    },
+    "inspect_elf_debug_link": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1343
+    },
+    "inspect_elf_dependencies": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 2465
+    },
+    "inspect_elf_notes": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1254
+    },
+    "inspect_elf_unwind_ranges": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1064
+    },
+    "inspect_erlang_beam": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 3829
+    },
+    "inspect_esp_nvs": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1966
+    },
+    "inspect_evm_interface": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 2086
+    },
+    "inspect_firmware_regions": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 814
+    },
+    "inspect_firmware_vector_table": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 2614
+    },
+    "inspect_go_binary": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 2239
+    },
+    "inspect_gpu_code_objects": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 4036
+    },
+    "inspect_il2cpp_metadata": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1753
+    },
+    "inspect_jeb_client": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 428
+    },
+    "inspect_kernel_build_config": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1270
+    },
+    "inspect_kernel_module": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1117
+    },
+    "inspect_keyed_archive": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 798
+    },
+    "inspect_labview_artifact": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1766
+    },
+    "inspect_macho": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1053
+    },
+    "inspect_macho_function_starts": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1295
+    },
+    "inspect_managed_artifact": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1596
+    },
+    "inspect_managed_members": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 2058
+    },
+    "inspect_managed_native_boundaries": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 646
+    },
+    "inspect_maven_gradle_metadata": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1445
+    },
+    "inspect_model_artifact": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 3044
+    },
+    "inspect_native_api": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": true,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 582
+    },
+    "inspect_native_data_type": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 578
+    },
+    "inspect_native_dispatch_metadata": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 977
+    },
+    "inspect_native_exports": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1977
+    },
+    "inspect_native_initializers": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1022
+    },
+    "inspect_native_instruction": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 839
+    },
+    "inspect_native_load_image": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1422
+    },
+    "inspect_ntfs_journal": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1366
+    },
+    "inspect_nuget_nupkg": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1908
+    },
+    "inspect_oci_image_layout": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 2392
+    },
+    "inspect_packet_capture": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1860
+    },
+    "inspect_packet_fields": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1373
+    },
+    "inspect_pcap_capture": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1595
+    },
+    "inspect_pcap_client": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 456
+    },
+    "inspect_pe_certificates": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 901
+    },
+    "inspect_pe_imports": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1017
+    },
+    "inspect_pe_load_config": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 839
+    },
+    "inspect_pe_overlay": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1164
+    },
+    "inspect_pe_resources": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 858
+    },
+    "inspect_pe_unwind_ranges": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1056
+    },
+    "inspect_playwright_trace": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 4438
+    },
+    "inspect_plist": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 709
+    },
+    "inspect_python_pyc": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1960
+    },
+    "inspect_recorded_crash": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1490
+    },
+    "inspect_rust_binary": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 2961
+    },
+    "inspect_signal_decoders": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1274
+    },
+    "inspect_signature": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 599
+    },
+    "inspect_sqlite_database": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1872
+    },
+    "inspect_uefi_firmware": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 3605
+    },
+    "inspect_uefi_nvram": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 883
+    },
+    "inspect_v8_code_cache": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1170
+    },
+    "inspect_vsix_package": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 2195
+    },
+    "inspect_wasm_artifact": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 2344
+    },
+    "inspect_web_event_listeners": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 926
+    },
+    "inspect_web_network_capture": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 3488
+    },
+    "inspect_web_page": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 2190
+    },
+    "inspect_windows_shortcut": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1013
+    },
+    "inspect_with_objdump": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 2367
+    },
+    "inspect_yara_matches": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1323
+    },
+    "install_adb_package": {
+      "effects": {
+        "mutatesTarget": true,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": true,
+        "idempotent": false
+      },
+      "schemaBytes": 728
+    },
+    "instrument_with_frida": {
+      "effects": {
+        "mutatesTarget": true,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": true,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 1721
+    },
+    "list_adb_devices": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 584
+    },
+    "list_adb_directory": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 733
+    },
+    "list_adb_features": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 477
+    },
+    "list_adb_packages": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 611
+    },
+    "list_adb_processes": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 514
+    },
+    "list_adb_services": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 445
+    },
+    "list_architectures": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 426
+    },
+    "list_bookmarks": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 397
+    },
+    "list_browser_targets": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 935
+    },
+    "list_cutter_sessions": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": false,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 536
+    },
+    "list_documents": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 313
+    },
+    "list_electron_targets": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 463
+    },
+    "list_frida_devices": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": false,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 694
+    },
+    "list_frida_processes": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": false,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 925
+    },
+    "list_javascript_runtime_targets": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 534
+    },
+    "list_jeb_units": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 560
+    },
+    "list_names": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1157
+    },
+    "list_procedures": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1135
+    },
+    "list_segments": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 395
+    },
+    "list_strings": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1431
+    },
+    "list_unknowns": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": false,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 871
+    },
+    "load_frida_script": {
+      "effects": {
+        "mutatesTarget": true,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": true,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 811
+    },
+    "mark_build_checkpoint": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 1038
+    },
+    "match_native_functions": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 2083
+    },
+    "measure_build_task": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": false,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": true,
+        "mayDiscardData": false,
+        "executesForeignCode": true,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 1603
+    },
+    "next_address": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 384
+    },
+    "observe_javascript_runtime": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1117
+    },
+    "observe_native_calls": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": true,
+        "mayDiscardData": false,
+        "executesForeignCode": true,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 2360
+    },
+    "observe_native_ui": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 867
+    },
+    "observe_web_execution": {
+      "effects": {
+        "mutatesTarget": true,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": true,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 1941
+    },
+    "observe_web_session": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 898
+    },
+    "open_binary": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": true,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 2269
+    },
+    "open_bundle_resources": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": false,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": true,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 539
+    },
+    "open_jeb_project": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 524
+    },
+    "prev_address": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 450
+    },
+    "procedure_address": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1145
+    },
+    "procedure_assembly": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": true,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 582
+    },
+    "procedure_callees": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1318
+    },
+    "procedure_callers": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1639
+    },
+    "procedure_info": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 750
+    },
+    "procedure_pseudo_code": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": true,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 2172
+    },
+    "procedure_references": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1784
+    },
+    "project_android_application_graph": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 964
+    },
+    "project_apple_application_graph": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1051
+    },
+    "project_harmony_application_graph": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1045
+    },
+    "project_managed_application_graph": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1831
+    },
+    "pull_adb_file": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 690
+    },
+    "pull_adb_package": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 867
+    },
+    "push_adb_file": {
+      "effects": {
+        "mutatesTarget": true,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": true,
+        "idempotent": false
+      },
+      "schemaBytes": 1066
+    },
+    "read_adb_logcat": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 648
+    },
+    "read_adb_setting": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 635
+    },
+    "read_bytes": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 631
+    },
+    "read_function_instructions": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": true,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 476
+    },
+    "read_guidance_section": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": false,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1553
+    },
+    "reconcile_javascript_runtime": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1589
+    },
+    "record_build_consent": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 1078
+    },
+    "record_unknown": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 2653
+    },
+    "recover_javascript_sources": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 1295
+    },
+    "reset_investigation": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": false,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": true,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 821
+    },
+    "resolve_adb_packages": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 549
+    },
+    "resolve_containing_procedure": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1254
+    },
+    "resolve_native_call_targets": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 475
+    },
+    "resume_frida_session": {
+      "effects": {
+        "mutatesTarget": true,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": true,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 547
+    },
+    "rizin_debug_command": {
+      "effects": {
+        "mutatesTarget": true,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": true,
+        "mayDiscardData": true,
+        "executesForeignCode": true,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 954
+    },
+    "rizin_debug_session_status": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 769
+    },
+    "search_android_classes": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 771
+    },
+    "search_bytes": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1132
+    },
+    "search_guidance": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": false,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 4119
+    },
+    "search_procedures": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1627
+    },
+    "search_strings": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1853
+    },
+    "set_address_name": {
+      "effects": {
+        "mutatesTarget": true,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": true,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 656
+    },
+    "set_addresses_names": {
+      "effects": {
+        "mutatesTarget": true,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": true,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 865
+    },
+    "set_bookmark": {
+      "effects": {
+        "mutatesTarget": true,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": true,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 581
+    },
+    "set_comment": {
+      "effects": {
+        "mutatesTarget": true,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": true,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 496
+    },
+    "set_inline_comment": {
+      "effects": {
+        "mutatesTarget": true,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": true,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 518
+    },
+    "start_adb_activity": {
+      "effects": {
+        "mutatesTarget": true,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": true,
+        "idempotent": false
+      },
+      "schemaBytes": 1780
+    },
+    "start_adb_app": {
+      "effects": {
+        "mutatesTarget": true,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": true,
+        "idempotent": false
+      },
+      "schemaBytes": 744
+    },
+    "start_build_capture": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": true,
+        "mayDiscardData": false,
+        "executesForeignCode": true,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 1068
+    },
+    "start_build_computer": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": true,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 2101
+    },
+    "start_frida_session": {
+      "effects": {
+        "mutatesTarget": true,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 1321
+    },
+    "start_gdb_session": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 939
+    },
+    "start_rizin_debug_session": {
+      "effects": {
+        "mutatesTarget": true,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": true,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 930
+    },
+    "stop_adb_app": {
+      "effects": {
+        "mutatesTarget": true,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": true,
+        "idempotent": false
+      },
+      "schemaBytes": 583
+    },
+    "stop_build_capture": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": true,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 1152
+    },
+    "trace_android_references": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 3047
+    },
+    "trace_application_feature": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1903
+    },
+    "trace_call_path": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 763
+    },
+    "trace_dylib_resolution": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1302
+    },
+    "trace_feature": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 1479
+    },
+    "trace_javascript_semantics": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 890
+    },
+    "trace_native_ui_action": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 829
+    },
+    "trace_native_values": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": true,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1098
+    },
+    "trace_web_module_imports": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1298
+    },
+    "trace_web_source_location": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 3281
+    },
+    "uninstall_adb_package": {
+      "effects": {
+        "mutatesTarget": true,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": true,
+        "idempotent": false
+      },
+      "schemaBytes": 591
+    },
+    "unload_frida_script": {
+      "effects": {
+        "mutatesTarget": true,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 743
+    },
+    "unset_bookmark": {
+      "effects": {
+        "mutatesTarget": true,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": true,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 485
+    },
+    "update_analysis_settings": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 8436
+    },
+    "update_unknown": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": false
+      },
+      "schemaBytes": 3103
+    },
+    "verify_managed_native_boundaries": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1410
+    },
+    "verify_reconstruction": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 747
+    },
+    "verify_unknown_resolution": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": false,
+        "writesFilesystem": false,
+        "launchesProcess": false,
+        "accessesNetwork": false,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 461
+    },
+    "xrefs": {
+      "effects": {
+        "mutatesTarget": false,
+        "mutatesSession": true,
+        "writesFilesystem": true,
+        "launchesProcess": true,
+        "accessesNetwork": true,
+        "changesUiState": false,
+        "mayDiscardData": false,
+        "executesForeignCode": false,
+        "mutatesDevice": false,
+        "idempotent": true
+      },
+      "schemaBytes": 1551
+    }
+  }
+}
