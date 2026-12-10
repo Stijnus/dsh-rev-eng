@@ -10,6 +10,9 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 Documentation refresh so the README shipped on npm matches the repository. No
 skill, tool-surface or plugin-behaviour change.
 
+Published to npm on 2026-12-10T17:46:47.275Z (Unix `1796924807`) with a SLSA
+provenance attestation naming `.github/workflows/release.yml`.
+
 ### Changed
 
 - README: the npm badge is static (`npm-v0.2.2`); the npm install example is
