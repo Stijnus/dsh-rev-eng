@@ -37,3 +37,8 @@ npm trust github dsh-rev-eng \
 4. Verify the publish: `npm view dsh-rev-eng@<version> version` and
    `npm view dsh-rev-eng@<version> dist.attestations`.
 5. Confirm the GitHub Release exists for the tag.
+6. Update `market-index.json` in this repository and the sibling entry in
+   `Stijnus/dsh-composer-predictions/market-index.json` with the new version and
+   its exact publish time (`npm view dsh-rev-eng time --json`), then update the
+   version row in that repository's README. Commit each as
+   `market: record the <version> publish time`.
