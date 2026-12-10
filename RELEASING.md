@@ -33,7 +33,9 @@ npm trust github dsh-rev-eng \
 1. `git status --porcelain` is empty and `git rev-parse --abbrev-ref HEAD` is
    `main`; `npm test`, `node scripts/lint-skills.mjs` and
    `npm run check:market` pass.
-2. The version in `package.json` and the `CHANGELOG.md` entry agree.
+2. The version in `package.json` and the `CHANGELOG.md` entry agree, and the
+   README's release badge (`release-<version>`) and pinned npm install example
+   (`dsh-rev-eng@<version>`) name the same version.
 3. `git tag -a "v<version>" -m "<version>"`, push `main`, then push the tag.
 4. Verify the publish: `npm view dsh-rev-eng@<version> version` and
    `npm view dsh-rev-eng@<version> dist.attestations`.

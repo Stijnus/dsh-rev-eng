@@ -7,6 +7,7 @@ router) ride with every profile that installs the bundle, and the optional REA
 MCP server adds 274 analysis tools for sessions that need them.
 
 [![npm version](https://img.shields.io/npm/v/dsh-rev-eng?color=cb3837&label=npm)](https://www.npmjs.com/package/dsh-rev-eng)
+[![release](https://img.shields.io/badge/release-0.2.1-2ea44f)](https://github.com/Stijnus/dsh-rev-eng/releases/tag/v0.2.1)
 [![GitHub](https://img.shields.io/github/stars/Stijnus/dsh-rev-eng?label=GitHub&color=24292f)](https://github.com/Stijnus/dsh-rev-eng)
 
 Requires DeepSeek Harness `>=0.2.1-rc.3 <0.3.0-0` and Node.js >= 22.
@@ -128,7 +129,10 @@ to pnpm, so a local path, an npm package, or a Git spec all work:
 # from a checkout (installs as a link: dependency; the checkout must stay in place)
 dsh plugin --profile web add /absolute/path/to/dsh-rev-eng
 
-# from npm
+# from npm, pinned to the release this README documents
+dsh plugin --profile web add dsh-rev-eng@0.2.1
+
+# from npm, latest
 dsh plugin --profile web add dsh-rev-eng
 
 # from git
@@ -470,7 +474,7 @@ in the repository's `notes/bama-adaptations.md` and `notes/rea-adaptations.md`.
 - [LICENSE](LICENSE) is MIT: this package's adaptation plus the preserved
   upstream notices for REA (Copyright (c) 2026 morluto) and BAMA (Copyright (c)
   2026 Dave Ebbelaar).
-- [CHANGELOG.md](CHANGELOG.md) lists the 0.1.0 contents.
+- [CHANGELOG.md](CHANGELOG.md) lists the 0.2.1 contents.
 - [docs/AUTHORIZATION.md](docs/AUTHORIZATION.md) documents the authorization
   boundaries and the read-only review build.
 

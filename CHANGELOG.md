@@ -5,6 +5,15 @@ All notable changes to this package are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- README: added a release badge pinned to 0.2.1, pinned the npm install example
+  to `dsh-rev-eng@0.2.1` (the unversioned latest command stays), and corrected
+  the changelog link text to 0.2.1. The npm badge is dynamic and already renders
+  the latest published version.
+
 ## [0.2.1] - 2026-12-10
 
 Market index and its validator. No skill or tool-surface change: the plugin
