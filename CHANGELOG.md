@@ -5,14 +5,20 @@ All notable changes to this package are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.2.2] - 2026-12-10
+
+Documentation refresh so the README shipped on npm matches the repository. No
+skill, tool-surface or plugin-behaviour change.
 
 ### Changed
 
-- README: the npm badge is static (`npm-v0.2.1`); the npm install example is
-  pinned to `dsh-rev-eng@0.2.1` next to the unversioned latest command; a new
+- README: the npm badge is static (`npm-v0.2.2`); the npm install example is
+  pinned to `dsh-rev-eng@0.2.2` next to the unversioned latest command; a new
   "Update an existing install" section documents upgrading in place from the
-  npm `latest` tag; the changelog link text now names 0.2.1.
+  npm `latest` tag; the changelog link text now names 0.2.2.
+- Repository metadata: the homepage points at the npm package and the topics
+  cover `dsh-plugin`, `reverse-engineering`, `binary-analysis` and `decompiler`
+  so the plugin is easier to find.
 
 ## [0.2.1] - 2026-12-10
 

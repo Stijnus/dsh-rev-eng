@@ -6,7 +6,7 @@ macOS app from idea to Dock. 23 skills total (21 BAMA + 1 REA + the `rev-eng`
 router) ride with every profile that installs the bundle, and the optional REA
 MCP server adds 274 analysis tools for sessions that need them.
 
-[![npm version](https://img.shields.io/badge/npm-v0.2.1-cb3837)](https://www.npmjs.com/package/dsh-rev-eng)
+[![npm version](https://img.shields.io/badge/npm-v0.2.2-cb3837)](https://www.npmjs.com/package/dsh-rev-eng)
 [![GitHub](https://img.shields.io/github/stars/Stijnus/dsh-rev-eng?label=GitHub&color=24292f)](https://github.com/Stijnus/dsh-rev-eng)
 
 Requires DeepSeek Harness `>=0.2.1-rc.3 <0.3.0-0` and Node.js >= 22.
@@ -129,7 +129,7 @@ to pnpm, so a local path, an npm package, or a Git spec all work:
 dsh plugin --profile web add /absolute/path/to/dsh-rev-eng
 
 # from npm, pinned to the release this README documents
-dsh plugin --profile web add dsh-rev-eng@0.2.1
+dsh plugin --profile web add dsh-rev-eng@0.2.2
 
 # from npm, latest
 dsh plugin --profile web add dsh-rev-eng
@@ -171,13 +171,13 @@ The bundle follows the npm `latest` tag, so re-adding the package upgrades an
 existing install to the newest published version:
 
 ```sh
-dsh plugin --profile web add dsh-rev-eng        # 0.2.1 today
+dsh plugin --profile web add dsh-rev-eng        # 0.2.2 today
 ```
 
 In the desktop app, open the bundle's page under **Plugins** and install the
 update there, then restart the app. Start a new session afterwards so its skill
 catalog reloads. To stay on one version, name it explicitly:
-`dsh plugin --profile web add dsh-rev-eng@0.2.1`.
+`dsh plugin --profile web add dsh-rev-eng@0.2.2`.
 
 ### Option 2: drop-in skill copy (no bundle)
 
@@ -487,7 +487,7 @@ in the repository's `notes/bama-adaptations.md` and `notes/rea-adaptations.md`.
 - [LICENSE](LICENSE) is MIT: this package's adaptation plus the preserved
   upstream notices for REA (Copyright (c) 2026 morluto) and BAMA (Copyright (c)
   2026 Dave Ebbelaar).
-- [CHANGELOG.md](CHANGELOG.md) lists the 0.2.1 contents.
+- [CHANGELOG.md](CHANGELOG.md) lists the 0.2.2 contents.
 - [docs/AUTHORIZATION.md](docs/AUTHORIZATION.md) documents the authorization
   boundaries and the read-only review build.
 
