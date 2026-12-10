@@ -10,6 +10,9 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 Market index and its validator. No skill or tool-surface change: the plugin
 behaves exactly as in 0.2.0.
 
+Published to npm on 2026-12-10T17:33:32.438Z (Unix `1796924012`) with a SLSA
+provenance attestation naming `.github/workflows/release.yml`.
+
 ### Added
 
 - `npm run check:market` validates `market-index.json` against `package.json`:
