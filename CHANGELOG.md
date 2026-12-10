@@ -9,6 +9,11 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### Added
 
+- `npm run check:market` validates `market-index.json` against `package.json`:
+  plugin name, category declaration, homepage and repository, npm source,
+  `engines.dsh`, unique and time-ordered versions, and the version
+  relationship. CI runs the network form, which fails when a published package
+  version is missing from the index; `npm test` runs the offline form.
 - Market index: this repository now ships its own DSH format-1
   `market-index.json` pinning `dsh-rev-eng` 0.2.0, and the package is listed in
   the suite index (`Stijnus/dsh-composer-predictions`) under a new `development`

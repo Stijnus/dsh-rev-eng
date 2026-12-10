@@ -43,6 +43,12 @@ jobs:
           fi
           echo "releasing ${version}"
 
+      - name: Market index
+        # The index records published versions, so it is one release behind at
+        # tag time; this only proves it is well formed and never ahead of the
+        # package. The post-publish CI run enforces the exact version.
+        run: node scripts/check-market-index.mjs --offline
+
       - name: npm supports trusted publishing
         run: |
           version="$(npm --version)"

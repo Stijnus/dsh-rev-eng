@@ -510,6 +510,7 @@ to analyze, and keep the scope explicit. Read the upstream
 ```sh
 npm test                    # syntax checks + plugin and review-build unit tests
 npm run lint:skills         # validate every SKILL.md, link, and frontmatter rule
+npm run check:market        # market-index.json vs package.json, version and engines
 npm run review:check        # read-only allow list vs the vendored REA effect audit
 npm run review:pack         # build dist/dsh-rev-eng-review-<version>.tgz
 ./verification/verify.sh    # acceptance gate in an isolated DSH_HOME

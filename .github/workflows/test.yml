@@ -35,5 +35,7 @@ jobs:
         run: node scripts/review-surface.mjs --check
       - name: Review pack stage
         run: node scripts/build-review-pack.mjs --dry-run
+      - name: Market index
+        run: node scripts/check-market-index.mjs
       - name: Pack contents
         run: npm run pack:check
