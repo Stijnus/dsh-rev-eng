@@ -6,8 +6,7 @@ macOS app from idea to Dock. 23 skills total (21 BAMA + 1 REA + the `rev-eng`
 router) ride with every profile that installs the bundle, and the optional REA
 MCP server adds 274 analysis tools for sessions that need them.
 
-[![npm version](https://img.shields.io/npm/v/dsh-rev-eng?color=cb3837&label=npm)](https://www.npmjs.com/package/dsh-rev-eng)
-[![release](https://img.shields.io/badge/release-0.2.1-2ea44f)](https://github.com/Stijnus/dsh-rev-eng/releases/tag/v0.2.1)
+[![npm version](https://img.shields.io/badge/npm-v0.2.1-cb3837)](https://www.npmjs.com/package/dsh-rev-eng)
 [![GitHub](https://img.shields.io/github/stars/Stijnus/dsh-rev-eng?label=GitHub&color=24292f)](https://github.com/Stijnus/dsh-rev-eng)
 
 Requires DeepSeek Harness `>=0.2.1-rc.3 <0.3.0-0` and Node.js >= 22.
@@ -165,6 +164,20 @@ A local-path install is saved as a `link:` dependency, so the checkout must stay
 where it is. For distribution to other machines, publish a new version, push a
 Git tag, or upload a tarball and install that spec through the CLI or the
 Plugins page.
+
+### Update an existing install
+
+The bundle follows the npm `latest` tag, so re-adding the package upgrades an
+existing install to the newest published version:
+
+```sh
+dsh plugin --profile web add dsh-rev-eng        # 0.2.1 today
+```
+
+In the desktop app, open the bundle's page under **Plugins** and install the
+update there, then restart the app. Start a new session afterwards so its skill
+catalog reloads. To stay on one version, name it explicitly:
+`dsh plugin --profile web add dsh-rev-eng@0.2.1`.
 
 ### Option 2: drop-in skill copy (no bundle)
 

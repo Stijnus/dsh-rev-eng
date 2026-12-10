@@ -9,10 +9,10 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### Changed
 
-- README: added a release badge pinned to 0.2.1, pinned the npm install example
-  to `dsh-rev-eng@0.2.1` (the unversioned latest command stays), and corrected
-  the changelog link text to 0.2.1. The npm badge is dynamic and already renders
-  the latest published version.
+- README: the npm badge is static (`npm-v0.2.1`); the npm install example is
+  pinned to `dsh-rev-eng@0.2.1` next to the unversioned latest command; a new
+  "Update an existing install" section documents upgrading in place from the
+  npm `latest` tag; the changelog link text now names 0.2.1.
 
 ## [0.2.1] - 2026-12-10
 
