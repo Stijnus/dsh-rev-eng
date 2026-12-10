@@ -5,11 +5,31 @@ All notable changes to this package are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Market index: this repository now ships its own DSH format-1
+  `market-index.json` pinning `dsh-rev-eng` 0.2.0, and the package is listed in
+  the suite index (`Stijnus/dsh-composer-predictions`) under a new `development`
+  category. Both entries carry the 0.2.0 publish time, `1796683670`
+  (`2026-12-07T22:47:50.975Z`), and the `engines.dsh` range.
+
+### Changed
+
+- The release workflow purges the jsDelivr copies of both market indexes after a
+  publish, so a fresh version is not hidden behind a cached index.
+- `RELEASING.md` records the market-index step for future releases, and
+  `.github/workflows/release.yml` publishes with npm trusted publishing.
+
 ## [0.2.0] - 2026-12-07
 
 Upstream refresh plus the read-only review build. REA moves from 6.8.0 to
 7.0.0 (229 → 274 MCP tools, skill revision 49 → 63) and BAMA from 1.0.0 to
 1.1.1. The plugin package version follows to 0.2.0.
+
+Published to npm on 2026-12-07T22:47:50.975Z (Unix `1796683670`) with a SLSA
+provenance attestation naming `.github/workflows/release.yml`.
 
 ### Changed
 
