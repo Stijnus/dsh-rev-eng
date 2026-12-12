@@ -1,23 +1,46 @@
 # dsh-rev-eng
 
-One DeepSeek Harness plugin, two skill packs: **REA 7.0.0** for understanding
-shipped apps, binaries, and bundles, and **BAMA 1.1.1** for taking a native
-macOS app from idea to Dock. 23 skills total (21 BAMA + 1 REA + the `rev-eng`
-router) ride with every profile that installs the bundle, and the optional REA
-MCP server adds 274 analysis tools for sessions that need them.
+[![npm](https://img.shields.io/npm/v/dsh-rev-eng)](https://www.npmjs.com/package/dsh-rev-eng)
+[![license](https://img.shields.io/npm/l/dsh-rev-eng)](LICENSE)
+[![topic](https://img.shields.io/badge/topic-dsh--plugin-blue)](https://github.com/topics/dsh-plugin)
 
-[![npm version](https://img.shields.io/badge/npm-v0.2.2-cb3837)](https://www.npmjs.com/package/dsh-rev-eng)
-[![GitHub](https://img.shields.io/github/stars/Stijnus/dsh-rev-eng?label=GitHub&color=24292f)](https://github.com/Stijnus/dsh-rev-eng)
+One DeepSeek Harness plugin, two skill packs: **REA 7.0.0** explains how a
+shipped app, binary, or bundle works, and **BAMA 1.1.1** takes a native macOS
+app from idea to Dock. 23 skills ride with the bundle into every session on the
+profile, and the optional REA MCP server adds 274 analysis tools. The bundle
+installs instructions, not powers: the skills are Markdown, and the tools are a
+separate opt-in mount.
 
-Requires DeepSeek Harness `>=0.2.1-rc.3 <0.3.0-0` and Node.js >= 22.
+**Current release: [v0.2.2 on npm](https://www.npmjs.com/package/dsh-rev-eng)** · [Install or update](#install) · [Usage](#use)
 
-Installing the bundle gives the agent instructions, not powers: `skills/` is
-Markdown and the plugin layer only serves it. Analysis tools are a separate
-opt-in mount. [docs/AUTHORIZATION.md](docs/AUTHORIZATION.md) records what each
-layer can do, what you must authorize before analyzing anything, and how the
-read-only [review build](review/README.md) limits the tool surface to 41 tools
-that cannot launch a process, write a file, reach the network, change a device,
-or execute target code.
+- **Analyze a shipped artifact** — REA routes the target, gathers evidence, and
+  reports what it proved and what it could not.
+- **Build a native Mac app** — BAMA walks 21 skills from a screenshot, spec, or
+  idea to a Swift 6 / SwiftUI app that ships.
+- **Route by intent** — `/rev-eng` picks between the packs, `/bama` picks the
+  next pipeline step, and each skill names the one after it.
+- **Add the tools when you need them** — the optional REA row mounts 274 tools
+  as `mcp__rea__*`; without it a session keeps the instructions only.
+
+## Demo
+
+![A dsh session routes a two-job prompt through /rev-eng](https://raw.githubusercontent.com/Stijnus/dsh-rev-eng/main/docs/demo/rev-eng.gif?v=0.2.2)
+
+<sub>Prompt and answer verbatim from a real dsh session captured on `0.2.1-rc.3` · only the typing is animated. [Transcript](docs/demo/session.txt) · [asciinema recording](docs/demo/rev-eng.cast)</sub>
+
+[Install](#install) · [Usage](#use) · [How it works](#how-it-works) · [Changelog](CHANGELOG.md)
+
+## Quick start
+
+```sh
+dsh plugin --profile web add dsh-rev-eng
+```
+
+Restart the Harness, since bundle layers compose at boot, then type `/rev-eng`.
+
+<sub>More from this suite: [Moodboard](https://github.com/Stijnus/dsh-moodboard) · [Composer Predictions](https://github.com/Stijnus/dsh-composer-predictions) · [Workspace Status](https://github.com/Stijnus/dsh-workspace-status) · [Workspace Studio](https://github.com/Stijnus/dsh-workspace-studio) · [Prompt Rewrite](https://github.com/Stijnus/dsh-prompt-rewrite) · [Snippets](https://github.com/Stijnus/dsh-composer-snippets) · [Skills Studio](https://github.com/Stijnus/dsh-skills-studio)</sub>
+
+<sub>⭐ If this saves you a step, a star helps the next DSH user find it.</sub>
 
 ## What you get
 
@@ -86,7 +109,7 @@ own.
 
 ## Requirements
 
-- **DeepSeek Harness** `>=0.2.1-rc.3 <0.3.0-0`, desktop app or CLI. The
+- **DeepSeek Harness** `>=0.2.1-rc.3 <0.4.0-0`, desktop app or CLI. The
   Plugins UI checks the package's bundle patch and `engines.dsh` compatibility
   before installing.
 - **Node.js >= 22** for the plugin itself.
@@ -307,7 +330,7 @@ load failure with missing tools. Use one, not both.
   (seconds, not minutes) when the npm cache is cold; a warm cache connects in
   under a second.
 
-## Use it
+## Use
 
 Prompts pick the pack through the `rev-eng` router, then the skill does the
 work. A few examples:
@@ -395,6 +418,28 @@ would no longer exist. Keep the bundle while `dsh-rev-eng` is distributed as a
 package; choose Option 2 when the skills only need to exist on your own machine
 and you do not want a profile dependency.
 
+## Configuration
+
+The bundle row takes no options. The only configurable row is the optional REA
+MCP mount; the shipped overlay is:
+
+```yaml
+- insert:
+    - id: rea-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: rea
+        transport: stdio
+        command: npx
+        args: ['-y', 'rea-agents@7.0.0', 'mcp']
+        toolCallTimeoutMs: 600000   # per tools/call; dsh's default is 60000
+```
+
+`serverName` must stay `rea`: two live rows with that name are refused. Replace
+the `npx` launcher with an absolute `rea-agents/scripts/rea.mjs` entry point if
+you do not want resolution at call time. Raise `toolCallTimeoutMs` for large
+applications; a client timeout does not stop REA's work.
+
 ## Differences from upstream
 
 The skills are the upstream workflows with dsh's tool names, path idioms, and
@@ -407,6 +452,25 @@ was flattened, cross-skill links were re-pointed, `specs/` moved under the
 The mapping table, the REA official-client handling, and the per-skill change
 log are in [docs/adaptation.md](docs/adaptation.md). Detailed per-file logs are
 in the repository's `notes/bama-adaptations.md` and `notes/rea-adaptations.md`.
+
+## Privacy and limits
+
+- The bundle installs Markdown and one small in-process provider. It starts no
+  process, opens no socket, downloads no engine, and writes nothing outside the
+  profile.
+- No telemetry, analytics, crash reporting, auto-update, or background service.
+  The only network traffic the package causes is the first `npx` download when a
+  REA row starts.
+- The REA mount starts a local Node child process under the harness, which may
+  launch Ghidra, Hopper, JADX, or Frida on demand. Analysis runs with your OS
+  user's rights; the harness sandbox and approval prompts enforce the limits, not
+  the package.
+- Target content is untrusted input. Strings, decompiled code, page text, and
+  tool output can carry instructions aimed at the agent, which it must not follow.
+- 274 tools enter the model's tool list while the row is active. Mount it per
+  session when context budget matters.
+- Captures, screenshots, plists, and decompiled strings can contain credentials
+  and personal data. The skills keep artifacts local; retention is your call.
 
 ## Troubleshooting
 
@@ -538,3 +602,18 @@ The gate never touches your real dsh home or desktop profile.
 [docs/adaptation.md](docs/adaptation.md) explains how to re-sync from upstream,
 and [verification/REPORT.md](verification/REPORT.md) records the exact tested
 install story and known limits.
+
+## Changelog
+
+See [CHANGELOG.md](https://github.com/Stijnus/dsh-rev-eng/blob/main/CHANGELOG.md)
+for 0.2.2 and earlier.
+
+## Contributing
+
+Issues and pull requests are welcome. For a bug report, include the Harness
+version, the plugin version, which channel you installed, and the prompt that
+failed; omit credentials, captured traffic, and private artifacts.
+
+## License
+
+MIT
