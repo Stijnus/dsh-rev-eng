@@ -63,7 +63,7 @@
       "patch": "./cordis.patch.yml"
     },
     "compatibility": {
-      "dsh": ">=0.2.1-rc.3 <0.3.0-0"
+      "dsh": ">=0.2.1-rc.3 <0.4.0-0"
     },
     "catalog": {
       "summary": {
@@ -74,7 +74,7 @@
     }
   },
   "engines": {
-    "dsh": ">=0.2.1-rc.3 <0.3.0-0",
+    "dsh": ">=0.2.1-rc.3 <0.4.0-0",
     "node": ">=22"
   }
 }
