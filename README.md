@@ -603,6 +603,11 @@ npm run review:pack         # build dist/dsh-rev-eng-review-<version>.tgz
 ./verification/verify.sh --full   # plus a live boot and REA MCP connection check
 ```
 
+`vendor/` is a dev-only staging directory: gitignored, excluded from
+`package.json` `files`, and never published. Re-stage the upstream repositories
+at the pinned commits in
+[PROVENANCE.md](PROVENANCE.md#updating-the-pack-from-upstream) to regenerate it.
+
 The gate never touches your real dsh home or desktop profile.
 [docs/adaptation.md](docs/adaptation.md) explains how to re-sync from upstream,
 and [verification/REPORT.md](verification/REPORT.md) records the exact tested
