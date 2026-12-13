@@ -1,6 +1,7 @@
 # dsh-rev-eng
 
 [![npm](https://img.shields.io/npm/v/dsh-rev-eng)](https://www.npmjs.com/package/dsh-rev-eng)
+[![GitHub stars](https://img.shields.io/github/stars/Stijnus/dsh-rev-eng?label=GitHub&color=24292f)](https://github.com/Stijnus/dsh-rev-eng)
 [![license](https://img.shields.io/npm/l/dsh-rev-eng)](LICENSE)
 [![topic](https://img.shields.io/badge/topic-dsh--plugin-blue)](https://github.com/topics/dsh-plugin)
 
