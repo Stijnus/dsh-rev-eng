@@ -1,10 +1,10 @@
 # Verification report — dsh-rev-eng
 
 > **Re-verified on 2026-12-13 against `dsh 0.3.0-rc.1`:** this checkout
-> (`dsh-rev-eng@0.2.4`) passes `./verification/verify.sh` 20/20, and the desktop
+> (`dsh-rev-eng@0.2.5`) passes `./verification/verify.sh` 20/20, and the desktop
 > profile served all 23 packaged skills once its 0.2.3 bundle was enabled. The
 > report below records the original 0.1.0 gate on `0.2.1-rc.3` and is kept as
-> history; the 0.2.3 and 0.2.4 fixes are in `CHANGELOG.md`.
+> history; the 0.2.3–0.2.5 fixes are in `CHANGELOG.md`.
 
 Status: **PASS** (final gate, 2026-10-28)
 Package: `dsh-rev-eng@0.1.0` · REA `rea-agents@6.8.0` + BAMA `1.0.0` · 23 skills

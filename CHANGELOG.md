@@ -5,7 +5,10 @@ All notable changes to this package are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.2.5] - 2026-12-13
+
+Documentation-only release so the npm tarball carries the corrected `vendor/`
+wording. No skill content or tool-surface change.
 
 ### Changed
 
