@@ -28,6 +28,38 @@ npm trust github dsh-rev-eng \
 
 `npm trust list dsh-rev-eng` shows the configured entries.
 
+## Release notes
+
+`.github/workflows/github-release.yml` creates the GitHub Release for the tag
+and uses the tag's `CHANGELOG.md` section as its body. GitHub's
+`--generate-notes` lists merged pull requests only, and this repository releases
+direct commits, so that flag produced just a compare link.
+
+`scripts/release-notes.mjs` renders the body: it extracts the section whose
+heading is `## [<version>]`, wraps it in `## What's Changed`, and appends the
+`v<previous-tag>...v<version>` compare link. Preview it after bumping
+`package.json` and before creating the tag:
+
+```sh
+# the latest tag is still the previous release
+node scripts/release-notes.mjs \
+  --version "$(node -p "require('./package.json').version")" \
+  --previous-tag "$(git describe --tags --abbrev=0)" \
+  --repository Stijnus/dsh-rev-eng
+```
+
+After tagging, pass
+`--previous-tag "$(git describe --tags --abbrev=0 v<version>^)"`. Use
+`--changelog <path>` to read another changelog or `--output <path>` to write the
+body to a file. The script exits 1 when the changelog has no section for the
+version; the workflow turns that into a warning and falls back to
+`--generate-notes`, so add the section before tagging. The script is
+development-only and is excluded from the npm tarball.
+
+The workflow never replaces an existing Release: when one already exists for the
+tag, it exits without touching the body. Correct a published body with
+`gh release edit v<version> --notes-file <file>`.
+
 ## Checklist
 
 1. `git status --porcelain` is empty and `git rev-parse --abbrev-ref HEAD` is
@@ -36,13 +68,16 @@ npm trust github dsh-rev-eng \
 2. The version in `package.json` and the `CHANGELOG.md` entry agree, and the
    README's static npm badge (`npm-v<version>`), pinned install example
    (`dsh-rev-eng@<version>`) and the update-section comment name the same
-   version. The GitHub Release body is that changelog section rendered by
-   `scripts/release-notes.mjs`, so write it for release readers.
-3. `git tag -a "v<version>" -m "<version>"`, push `main`, then push the tag.
-4. Verify the publish: `npm view dsh-rev-eng@<version> version` and
+   version. Write the changelog section for release readers: it becomes the
+   GitHub Release body (see [Release notes](#release-notes)).
+3. Preview the release body with `scripts/release-notes.mjs` and fix the
+   changelog until it reads well.
+4. `git tag -a "v<version>" -m "<version>"`, push `main`, then push the tag.
+5. Verify the publish: `npm view dsh-rev-eng@<version> version` and
    `npm view dsh-rev-eng@<version> dist.attestations`.
-5. Confirm the GitHub Release exists for the tag.
-6. Update `market-index.json` in this repository and the sibling entry in
+6. Confirm the GitHub Release exists for the tag and carries the generated
+   body.
+7. Update `market-index.json` in this repository and the sibling entry in
    `Stijnus/dsh-composer-predictions/market-index.json` with the new version and
    its exact publish time (`npm view dsh-rev-eng time --json`), then update the
    version row in that repository's README. Commit each as
