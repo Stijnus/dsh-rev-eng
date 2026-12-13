@@ -5,6 +5,16 @@ All notable changes to this package are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Documentation only: `PROVENANCE.md`, `README.md`, and the adaptation notes now
+  state that `vendor/` is the gitignored, dev-only staging directory, regenerated
+  from the pinned upstream commits and never published. The wording landed after
+  0.2.4 was packed, so the published 0.2.4 tarball still carries the earlier
+  sentence; no runtime behavior, skill content, or tool surface changed.
+
 ## [0.2.4] - 2026-12-13
 
 Reliability fixes found while re-verifying the pack on DSH 0.3.0-rc.1. No skill
