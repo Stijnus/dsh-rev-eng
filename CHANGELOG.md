@@ -9,6 +9,9 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 Compatibility release so the pack loads on the DSH 0.3 line.
 
+Published to npm on 2026-12-13T09:01:05.048Z (Unix `1797152465`) with a SLSA
+provenance attestation naming `.github/workflows/release.yml`.
+
 ### Fixed
 
 - `engines.dsh` now allows the 0.3 release line (`>=0.2.1-rc.3 <0.4.0-0`), so the
