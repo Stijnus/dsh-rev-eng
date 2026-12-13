@@ -124,7 +124,8 @@ skill was flattened to `skills/<name>/` and cross-skill links were re-pointed:
 `../../design/mac-design/patterns.md` became `../mac-design/patterns.md`, for
 example.
 
-`vendor/bama/specs/` (12 example build plans plus a README) moved to
+`vendor/bama/specs/` (the gitignored upstream staging copy; 12 example build
+plans plus a README) moved to
 `skills/app-brief/specs/` because `app-brief` is the entry point that uses them.
 The two references to "BAMA's `specs/` folder" now point at the shipped
 examples: `specs/` from the `app-brief` skill and `../app-brief/specs/` from the

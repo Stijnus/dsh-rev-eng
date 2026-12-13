@@ -10,10 +10,11 @@ Port of the REA skill pack into the `dsh-rev-eng` DeepSeek Harness plugin bundle
   version 63 with 274 tools; the metadata block is not shipped.
 - Baseline: the 0.1.0 package shipped 6.8.0 at commit `3b24249` (skill version
   49, 229 tools). The refresh log is at the end of this file.
-- Staged upstream copy: `vendor/rea/` (`DISCLAIMER.md`, `LICENSE`,
-  `package.json`, `skills/reverse-engineer-anything/`). `vendor/rea/README.md`
-  was not present in the stage; CLI and MCP facts came from the shipped skill
-  files, the staged `package.json`, and the dsh MCP client documentation.
+- Staged upstream copy: `vendor/rea/` (gitignored, not shipped), containing
+  `DISCLAIMER.md`, `LICENSE`, `package.json`, and
+  `skills/reverse-engineer-anything/`. `vendor/rea/README.md` was not present in
+  the stage; CLI and MCP facts came from the shipped skill files, the staged
+  `package.json`, and the dsh MCP client documentation.
 
 ## Destination map
 

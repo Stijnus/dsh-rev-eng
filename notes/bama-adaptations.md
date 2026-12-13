@@ -4,7 +4,7 @@
 - Commit: `22dc792ea040a35270c219c669f626594267aa1f`
 - Version: `1.1.1` (tag `bama--v1.1.1`; 0.1.0 shipped 1.0.0 at `15356bd`)
 - License: MIT
-- Staged source: `vendor/bama/` (gitignored)
+- Staged source: `vendor/bama/` (gitignored, not shipped)
 - Ship: 21 skills, 82 skill files, plus 13 files under `skills/app-brief/specs/`
 
 All 21 upstream skill directories were copied from `vendor/bama/skills/<stage>/<name>/`
