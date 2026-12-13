@@ -23,7 +23,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "test": "node --check src/index.js && node --check src/frontmatter.js && node --check scripts/lint-skills.mjs && node --check scripts/review-surface.mjs && node --check scripts/build-review-pack.mjs && node --check scripts/check-market-index.mjs && node --check scripts/check-pack.mjs && node scripts/check-market-index.mjs --offline && node --test test/plugin.test.mjs test/review.test.mjs test/market-index.test.mjs test/check-pack.test.mjs",
+    "test": "node --check src/index.js && node --check src/frontmatter.js && node --check scripts/lint-skills.mjs && node --check scripts/review-surface.mjs && node --check scripts/build-review-pack.mjs && node --check scripts/check-market-index.mjs && node --check scripts/check-pack.mjs && node --check scripts/release-notes.mjs && node scripts/check-market-index.mjs --offline && node --test test/plugin.test.mjs test/review.test.mjs test/market-index.test.mjs test/check-pack.test.mjs test/release-notes.test.mjs",
     "lint:skills": "node scripts/lint-skills.mjs",
     "pack:check": "node scripts/check-pack.mjs",
     "review:check": "node scripts/review-surface.mjs --check",

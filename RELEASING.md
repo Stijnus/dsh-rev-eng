@@ -36,7 +36,8 @@ npm trust github dsh-rev-eng \
 2. The version in `package.json` and the `CHANGELOG.md` entry agree, and the
    README's static npm badge (`npm-v<version>`), pinned install example
    (`dsh-rev-eng@<version>`) and the update-section comment name the same
-   version.
+   version. The GitHub Release body is that changelog section rendered by
+   `scripts/release-notes.mjs`, so write it for release readers.
 3. `git tag -a "v<version>" -m "<version>"`, push `main`, then push the tag.
 4. Verify the publish: `npm view dsh-rev-eng@<version> version` and
    `npm view dsh-rev-eng@<version> dist.attestations`.

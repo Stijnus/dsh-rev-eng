@@ -2,9 +2,10 @@ name: github-release
 
 # Creates the GitHub Release for a pushed version tag.
 #
-# This repo has no release workflow of its own: v0.1.0 was tagged, published to
-# npm and given its release entry by hand. This keeps the Releases page in step
-# with npm for every tag from now on.
+# The body is the tag's CHANGELOG.md section rendered by
+# scripts/release-notes.mjs. GitHub's --generate-notes lists only merged pull
+# requests, and this repository releases direct commits, so it produced just a
+# compare link. A tag without a changelog section falls back to generated notes.
 
 on:
   push:
@@ -23,13 +24,39 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Build the release body
+        id: notes
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          previous_tag="$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null || true)"
+          notes="$RUNNER_TEMP/release-notes.md"
+          if node scripts/release-notes.mjs \
+            --version "$version" \
+            --previous-tag "$previous_tag" \
+            --repository "$GITHUB_REPOSITORY" \
+            --output "$notes"; then
+            echo "notes_file=$notes" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::CHANGELOG.md has no section for $version; falling back to generated notes"
+            echo "notes_file=" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Create the release when missing
         env:
           GH_TOKEN: ${{ github.token }}
+          NOTES_FILE: ${{ steps.notes.outputs.notes_file }}
         run: |
           tag="${GITHUB_REF_NAME}"
           if gh release view "$tag" >/dev/null 2>&1; then
             echo "release $tag already exists"
             exit 0
           fi
-          gh release create "$tag" --verify-tag --title "$tag" --generate-notes
+          if [ -n "$NOTES_FILE" ]; then
+            gh release create "$tag" --verify-tag --title "$tag" --notes-file "$NOTES_FILE"
+          else
+            gh release create "$tag" --verify-tag --title "$tag" --generate-notes
+          fi
