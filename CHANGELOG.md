@@ -5,6 +5,18 @@ All notable changes to this package are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.3] - 2026-12-13
+
+Compatibility release so the pack loads on the DSH 0.3 line.
+
+### Fixed
+
+- `engines.dsh` now allows the 0.3 release line (`>=0.2.1-rc.3 <0.4.0-0`), so the
+  plugin loads on DSH 0.3.0-rc.1 instead of being refused as incompatible and
+  left unusable.
+- The market index records the same `engines.dsh` range as the package manifest,
+  so `npm run check:market` agrees with `package.json` again.
+
 ## [0.2.2] - 2026-12-10
 
 Documentation refresh so the README shipped on npm matches the repository. No
