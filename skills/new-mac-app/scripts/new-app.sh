@@ -11,6 +11,9 @@ bundle=${2:?usage: new-app.sh <AppName> <bundle-id> [parent-folder]}
 parent=${3:-$PWD}
 [[ "$name" =~ ^[A-Z][A-Za-z0-9]*$ ]] || { echo "AppName must be UpperCamelCase letters and digits, like Tasks or DailyLog"; exit 1; }
 template=${0:A:h:h}/template
+# npm strips a file literally named .gitignore from the published tarball, so
+# the template ships it as .gitignore.template and the copy below renames it.
+template_gitignore="$template/.gitignore.template"
 dest="$parent/$name"
 # An existing folder is fine if it has no project yet (for example only docs/BRIEF.md).
 [[ ! -e "$dest/Package.swift" ]] || { echo "$dest already has a Package.swift"; exit 1; }
@@ -18,11 +21,13 @@ dest="$parent/$name"
 mkdir -p "$dest"
 # Keep files that are already there. Not `cp -n`: on macOS it exits 1 when it
 # skips a file, and set -e then stops the script halfway.
-rsync -a --ignore-existing "$template/" "$dest/"
-# A kept .gitignore gets the template lines it lacks.
-if ! cmp -s "$template/.gitignore" "$dest/.gitignore"; then
+rsync -a --ignore-existing --exclude .gitignore.template "$template/" "$dest/"
+# A new project gets the template's .gitignore; a kept one gains the lines it lacks.
+if [[ -f "$dest/.gitignore" ]]; then
   [[ -z $(tail -c1 "$dest/.gitignore") ]] || echo >> "$dest/.gitignore"
-  grep -vxF -f "$dest/.gitignore" "$template/.gitignore" >> "$dest/.gitignore" || true
+  grep -vxF -f "$dest/.gitignore" "$template_gitignore" >> "$dest/.gitignore" || true
+else
+  cp "$template_gitignore" "$dest/.gitignore"
 fi
 mv "$dest/Sources/__APP_NAME__" "$dest/Sources/$name"
 mv "$dest/Sources/__APP_NAME__Kit" "$dest/Sources/${name}Kit"

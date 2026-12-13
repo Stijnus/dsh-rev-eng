@@ -75,7 +75,8 @@ function booleanField(fields, key, skillPath) {
 /**
  * Create the provider bound to a logger for malformed-skill warnings.
  * @param {{ logger: { warn: (message: string) => void } }} ctx - plugin context
- * @returns {{name: string, list: Function, get: Function}} the skill provider
+ * @returns {{name: string, list: Function, get: Function}} the skill provider;
+ *   `get` resolves undefined when the candidate is no longer packaged
  */
 export function createProvider(ctx) {
   async function scan() {
@@ -116,7 +117,10 @@ export function createProvider(ctx) {
     async get(candidate) {
       const skills = await scan()
       const skill = skills.find(entry => entry.name === candidate.name)
-      if (skill === undefined) throw new Error(`skill "${candidate.name}" is no longer packaged`)
+      // The registry contract treats an unloadable skill as absent, not as a
+      // provider failure: a directory removed after list() must not break the
+      // skill tool. scan() already warns about malformed skills.
+      if (skill === undefined) return undefined
       return {
         name: skill.name,
         description: skill.description,

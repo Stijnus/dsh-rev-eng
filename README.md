@@ -12,7 +12,7 @@ profile, and the optional REA MCP server adds 274 analysis tools. The bundle
 installs instructions, not powers: the skills are Markdown, and the tools are a
 separate opt-in mount.
 
-**Current release: [v0.2.3 on npm](https://www.npmjs.com/package/dsh-rev-eng)** · [Install or update](#install) · [Usage](#use)
+**Current release: [v0.2.4 on npm](https://www.npmjs.com/package/dsh-rev-eng)** · [Install or update](#install) · [Usage](#use)
 
 - **Analyze a shipped artifact** — REA routes the target, gathers evidence, and
   reports what it proved and what it could not.
@@ -25,7 +25,7 @@ separate opt-in mount.
 
 ## Demo
 
-![A dsh session routes a two-job prompt through /rev-eng](https://raw.githubusercontent.com/Stijnus/dsh-rev-eng/main/docs/demo/rev-eng.gif?v=0.2.3)
+![A dsh session routes a two-job prompt through /rev-eng](https://raw.githubusercontent.com/Stijnus/dsh-rev-eng/main/docs/demo/rev-eng.gif?v=0.2.4)
 
 <sub>Prompt and answer verbatim from a real dsh session captured on `0.2.1-rc.3` · only the typing is animated. [Transcript](docs/demo/session.txt) · [asciinema recording](docs/demo/rev-eng.cast)</sub>
 
@@ -153,7 +153,7 @@ to pnpm, so a local path, an npm package, or a Git spec all work:
 dsh plugin --profile web add /absolute/path/to/dsh-rev-eng
 
 # from npm, pinned to the release this README documents
-dsh plugin --profile web add dsh-rev-eng@0.2.3
+dsh plugin --profile web add dsh-rev-eng@0.2.4
 
 # from npm, latest
 dsh plugin --profile web add dsh-rev-eng
@@ -195,13 +195,13 @@ The bundle follows the npm `latest` tag, so re-adding the package upgrades an
 existing install to the newest published version:
 
 ```sh
-dsh plugin --profile web add dsh-rev-eng        # 0.2.3 today
+dsh plugin --profile web add dsh-rev-eng        # 0.2.4 today
 ```
 
 In the desktop app, open the bundle's page under **Plugins** and install the
 update there, then restart the app. Start a new session afterwards so its skill
 catalog reloads. To stay on one version, name it explicitly:
-`dsh plugin --profile web add dsh-rev-eng@0.2.3`.
+`dsh plugin --profile web add dsh-rev-eng@0.2.4`.
 
 ### Option 2: drop-in skill copy (no bundle)
 
@@ -485,6 +485,10 @@ in the repository's `notes/bama-adaptations.md` and `notes/rea-adaptations.md`.
   desktop profile through the Plugins page.
 - Check `dsh --profile <name> --dump-config` for the `# == dsh-rev-eng` layer.
   If the layer is missing, the package did not install into that profile.
+- A bundle can be installed and still switched off. Check its toggle under
+  **Plugins** in the desktop app (or the profile's `dsh.profile.bundles` list),
+  and turn it on. A release that an older DSH version refused stays off until a
+  compatible version is installed and enabled.
 - If you installed both the bundle and the drop-in copy, duplicate skill names
   resolve by provider order. Remove one channel.
 - If you edited or added skill directories inside an installed package, restart
@@ -552,7 +556,7 @@ in the repository's `notes/bama-adaptations.md` and `notes/rea-adaptations.md`.
 - [LICENSE](LICENSE) is MIT: this package's adaptation plus the preserved
   upstream notices for REA (Copyright (c) 2026 morluto) and BAMA (Copyright (c)
   2026 Dave Ebbelaar).
-- [CHANGELOG.md](CHANGELOG.md) lists the 0.2.3 contents.
+- [CHANGELOG.md](CHANGELOG.md) lists the 0.2.4 contents.
 - [docs/AUTHORIZATION.md](docs/AUTHORIZATION.md) documents the authorization
   boundaries and the read-only review build.
 
@@ -607,7 +611,7 @@ install story and known limits.
 ## Changelog
 
 See [CHANGELOG.md](https://github.com/Stijnus/dsh-rev-eng/blob/main/CHANGELOG.md)
-for 0.2.3 and earlier.
+for 0.2.4 and earlier.
 
 ## Contributing
 

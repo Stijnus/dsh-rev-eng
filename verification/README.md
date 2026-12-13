@@ -17,8 +17,9 @@ It never touches `~/.dsh` and never installs into the Electron-managed `desktop`
 
 ## Requirements
 
-- macOS or Linux with the DeepSeek Harness CLI on `PATH` (`dsh`; tested with
-  `0.2.1-rc.3` from the desktop app installation). `DSH_BIN=/path/to/dsh` overrides it.
+- macOS or Linux with the DeepSeek Harness CLI on `PATH` (`dsh`; last verified with
+  `0.3.0-rc.1` from the desktop app installation, and with `0.2.1-rc.3` before it).
+  `DSH_BIN=/path/to/dsh` overrides it.
 - Node.js >= 22 on `PATH` (used for `node --check`, `node --test`, and the lint script).
 - Default (offline) mode needs no network and no npm registry access.
 - `--full` needs a free loopback port and network access on its first run: it boots

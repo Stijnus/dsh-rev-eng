@@ -5,6 +5,23 @@ All notable changes to this package are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.4] - 2026-12-13
+
+Reliability fixes found while re-verifying the pack on DSH 0.3.0-rc.1. No skill
+content or tool-surface change.
+
+### Fixed
+
+- The packaged skill provider now resolves `undefined` when a listed skill is no
+  longer loadable, matching the `SkillProvider.get` contract: a skill directory
+  removed between `list()` and `get()` no longer turns a `skill` tool call into a
+  provider error.
+- A scaffold created from the npm package now gets the template `.gitignore`
+  again. npm strips every file named `.gitignore` from the tarball, so the
+  template ships it as `.gitignore.template` and `new-app.sh` copies it into
+  place, still merging missing lines into an existing `.gitignore` when the
+  folder was already present.
+
 ## [0.2.3] - 2026-12-13
 
 Compatibility release so the pack loads on the DSH 0.3 line.

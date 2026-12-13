@@ -5,7 +5,8 @@
 
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { readdir, stat } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
@@ -14,6 +15,11 @@ import { apply, createProvider, inject, name } from '../src/index.js'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const SKILLS_DIR = join(ROOT, 'skills')
+const SCAFFOLD_SKIP = process.platform !== 'darwin'
+  ? 'new-app.sh builds macOS projects'
+  : spawnSync('zsh', ['-c', 'command -v rsync'], { encoding: 'utf8' }).status === 0
+    ? false
+    : 'new-app.sh needs zsh and rsync'
 
 /**
  * Build a minimal fake Cordis context and capture the registered provider.
@@ -93,6 +99,14 @@ test('provider loads every skill body and repeats stable metadata', async () => 
   }
 })
 
+test('provider reports a vanished skill as absent', async () => {
+  const { ctx, provider } = fakeContext()
+  apply(ctx)
+  // The registry contract reserves undefined for "no longer loadable"; throwing
+  // must not be how a provider answers after a directory disappears.
+  assert.equal(await provider().get({ name: 'not-a-skill' }, { cwd: ROOT }), undefined)
+})
+
 test('user-invoked routers stay out of the model catalog', async () => {
   const { ctx, provider } = fakeContext()
   apply(ctx)
@@ -137,4 +151,46 @@ test('skill tree passes the lint script', () => {
     encoding: 'utf8',
   })
   assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`)
+})
+
+test('the new-app template ships its .gitignore under a name npm keeps', async () => {
+  const template = join(SKILLS_DIR, 'new-mac-app', 'template')
+  // npm-packlist drops every file named .gitignore, nested ones included, so
+  // the packaged template must not rely on that name.
+  await assert.rejects(stat(join(template, '.gitignore')), 'the template may not ship a file named .gitignore')
+  const shipped = await readFile(join(template, '.gitignore.template'), 'utf8')
+  assert.match(shipped, /^\.build\/$/m)
+  const script = await readFile(join(SKILLS_DIR, 'new-mac-app', 'scripts', 'new-app.sh'), 'utf8')
+  assert.match(script, /template_gitignore/, 'new-app.sh must install the shipped ignore file')
+})
+
+test('new-app.sh writes the template .gitignore into a fresh scaffold', { skip: SCAFFOLD_SKIP }, async t => {
+  const parent = await mkdtemp(join(tmpdir(), 'dsh-rev-eng-scaffold-'))
+  t.after(() => rm(parent, { recursive: true, force: true }))
+  const script = join(SKILLS_DIR, 'new-mac-app', 'scripts', 'new-app.sh')
+  const env = {
+    ...process.env,
+    GIT_AUTHOR_NAME: 'dsh-rev-eng test',
+    GIT_AUTHOR_EMAIL: 'test@example.com',
+    GIT_COMMITTER_NAME: 'dsh-rev-eng test',
+    GIT_COMMITTER_EMAIL: 'test@example.com',
+  }
+  const result = spawnSync('zsh', [script, 'SmokeTest', 'com.example.smoketest', parent], { encoding: 'utf8', env })
+  assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`)
+  const expected = await readFile(join(SKILLS_DIR, 'new-mac-app', 'template', '.gitignore.template'), 'utf8')
+  assert.equal(await readFile(join(parent, 'SmokeTest', '.gitignore'), 'utf8'), expected)
+  await assert.rejects(stat(join(parent, 'SmokeTest', '.gitignore.template')), 'the rename helper must not leak into the app')
+
+  // A folder that already holds a brief and its own .gitignore keeps its lines
+  // and gains only the template lines it lacks, even without a final newline.
+  const kept = join(parent, 'KeptTest')
+  await mkdir(join(kept, 'docs'), { recursive: true })
+  await writeFile(join(kept, 'docs', 'BRIEF.md'), '# brief\n')
+  await writeFile(join(kept, '.gitignore'), 'custom/\n.DS_Store')
+  const merged = spawnSync('zsh', [script, 'KeptTest', 'com.example.kepttest', parent], { encoding: 'utf8', env })
+  assert.equal(merged.status, 0, `${merged.stdout}\n${merged.stderr}`)
+  const ignore = await readFile(join(kept, '.gitignore'), 'utf8')
+  assert.match(ignore, /^custom\/$/m)
+  assert.equal(ignore.match(/^\.DS_Store$/gm)?.length, 1, 'an existing line must not be duplicated')
+  assert.match(ignore, /^\.build\/$/m)
 })
