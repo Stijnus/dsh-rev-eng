@@ -1,6 +1,6 @@
 {
   "name": "dsh-rev-eng",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "description": "Reverse engineer anything and build any Mac app: REA and BAMA agent skills, packaged as a DeepSeek Harness plugin bundle.",
   "license": "MIT",
   "type": "module",
@@ -63,7 +63,7 @@
       "patch": "./cordis.patch.yml"
     },
     "compatibility": {
-      "dsh": ">=0.2.1-rc.3 <0.4.0-0"
+      "dsh": ">=0.4.0-rc.1 <0.5.0-0"
     },
     "catalog": {
       "summary": {
@@ -74,7 +74,7 @@
     }
   },
   "engines": {
-    "dsh": ">=0.2.1-rc.3 <0.4.0-0",
+    "dsh": ">=0.4.0-rc.1 <0.5.0-0",
     "node": ">=22"
   }
 }

@@ -110,7 +110,7 @@ own.
 
 ## Requirements
 
-- **DeepSeek Harness** `>=0.2.1-rc.3 <0.4.0-0`, desktop app or CLI. The
+- **DeepSeek Harness** `>=0.4.0-rc.1 <0.5.0-0`, desktop app or CLI. The
   Plugins UI checks the package's bundle patch and `engines.dsh` compatibility
   before installing.
 - **Node.js >= 22** for the plugin itself.
