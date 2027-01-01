@@ -1,9 +1,22 @@
 # Releasing
 
-Releases start by pushing a `v*` tag; `.github/workflows/release.yml` tests the
-commit and publishes it to npm with a provenance attestation. The tag also
-triggers `.github/workflows/github-release.yml`, which creates the GitHub
-Release.
+> **Shared release pipeline (current).** `.github/workflows/release.yml` is a
+> thin caller of the reusable workflow in
+> [`Stijnus/dsh-plugin-workflows`](https://github.com/Stijnus/dsh-plugin-workflows).
+> A `v*` tag validates the tag, installs, typechecks/builds/tests, publishes to
+> npm with provenance, creates the GitHub Release with the exact npm tarball and
+> SHA-256, records the publish time in `market-index.json` (this repository and
+> the suite index) and purges jsDelivr. **The market-index update is automatic**
+> — no manual edit or commit is needed after npm confirms the version.
+> `workflow_dispatch` is a dry run; set `sync_index=true` to refresh the indexes
+> for an already published version. Trusted-publishing setup and the release
+> steps below remain valid unless they mention a separate `github-release.yml`
+> or a manual market-index update.
+
+Releases start by pushing a `v*` tag; the shared release workflow tests the
+commit, runs skill lint and the review-surface check, publishes it to npm with
+a provenance attestation, creates the GitHub Release from the CHANGELOG section
+(with the verified npm tarball and checksum), and updates the market indexes.
 
 ## Trusted publishing
 
@@ -75,10 +88,9 @@ tag, it exits without touching the body. Correct a published body with
 4. `git tag -a "v<version>" -m "<version>"`, push `main`, then push the tag.
 5. Verify the publish: `npm view dsh-rev-eng@<version> version` and
    `npm view dsh-rev-eng@<version> dist.attestations`.
-6. Confirm the GitHub Release exists for the tag and carries the generated
-   body.
-7. Update `market-index.json` in this repository and the sibling entry in
-   `Stijnus/dsh-composer-predictions/market-index.json` with the new version and
-   its exact publish time (`npm view dsh-rev-eng time --json`), then update the
-   version row in that repository's README. Commit each as
-   `market: record the <version> publish time`.
+6. The shared workflow creates the GitHub Release with the release-notes body
+   and attaches the npm tarball + SHA-256; confirm the Release exists for the
+   tag.
+7. The shared workflow updates `market-index.json` here and the sibling entry
+   in `Stijnus/dsh-composer-predictions/market-index.json` from the exact npm
+   publish time; no manual index commit is needed.
