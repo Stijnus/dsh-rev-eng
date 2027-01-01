@@ -11,7 +11,7 @@ review build contains and how to check it.
 | | Production `dsh-rev-eng` | Review `dsh-rev-eng-review` |
 | --- | --- | --- |
 | Skills | 23 (21 BAMA + REA + `rev-eng` router) | 1 (`reverse-engineer-anything`) |
-| Plugin layer | `rev-eng-skills` skill provider | the same provider |
+| Plugin layer | `rev-eng-skills` skill provider and optional version-check route | the same provider and route |
 | REA MCP row | opt-in overlay, all 274 tools | bundled, 41 read-only tools |
 | Installers (`scripts/install.*`) | yes | **no** |
 | Package install scripts | none | none |

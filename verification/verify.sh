@@ -198,6 +198,8 @@ assert_grep() {
 check_syntax() {
   node --check "$ROOT/src/index.js" &&
     node --check "$ROOT/src/frontmatter.js" &&
+    node --check "$ROOT/client.js" &&
+    node --check "$ROOT/lib/version-check.js" &&
     node --check "$ROOT/scripts/lint-skills.mjs" &&
     node --check "$ROOT/scripts/review-surface.mjs" &&
     node --check "$ROOT/scripts/build-review-pack.mjs" &&
@@ -205,7 +207,7 @@ check_syntax() {
 }
 
 check_tests() {
-  ( cd "$ROOT" && node --test test/plugin.test.mjs test/review.test.mjs test/market-index.test.mjs )
+  ( cd "$ROOT" && node --test test/plugin.test.mjs test/review.test.mjs test/market-index.test.mjs test/version.test.mjs test/version-ui.test.mjs )
 }
 
 check_lint() {
@@ -263,8 +265,8 @@ printf '  mode:  %s\n' "$([ "$FULL" -eq 1 ] && printf 'full (live boot + MCP)' |
 
 # [1/6] static checks ----------------------------------------------------------
 printf '\n[1/6] static checks\n'
-run_ok "syntax: node --check src/index.js src/frontmatter.js scripts/lint-skills.mjs scripts/review-surface.mjs scripts/build-review-pack.mjs scripts/check-market-index.mjs" "$(logfile syntax)" check_syntax
-run_ok "unit tests: node --test test/plugin.test.mjs test/review.test.mjs test/market-index.test.mjs" "$(logfile unit-tests)" check_tests
+run_ok "syntax: node --check src/index.js src/frontmatter.js client.js lib/version-check.js scripts/lint-skills.mjs scripts/review-surface.mjs scripts/build-review-pack.mjs scripts/check-market-index.mjs" "$(logfile syntax)" check_syntax
+run_ok "unit tests: node --test test/plugin.test.mjs test/review.test.mjs test/market-index.test.mjs test/version.test.mjs test/version-ui.test.mjs" "$(logfile unit-tests)" check_tests
 run_ok "skills lint: node scripts/lint-skills.mjs" "$(logfile lint-skills)" check_lint
 run_ok "package manifest: dsh.bundle.patch exists, engines.dsh present" "$(logfile manifest)" check_manifest
 

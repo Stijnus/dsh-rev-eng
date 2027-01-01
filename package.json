@@ -1,15 +1,19 @@
 {
   "name": "dsh-rev-eng",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "description": "Reverse engineer anything and build any Mac app: REA and BAMA agent skills, packaged as a DeepSeek Harness plugin bundle.",
   "license": "MIT",
   "type": "module",
   "main": "src/index.js",
   "exports": {
-    ".": "./src/index.js"
+    ".": "./src/index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
   },
   "files": [
     "src/",
+    "client.js",
+    "lib",
     "skills/",
     "patches/",
     "docs/",
@@ -23,7 +27,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "test": "node --check src/index.js && node --check src/frontmatter.js && node --check scripts/lint-skills.mjs && node --check scripts/review-surface.mjs && node --check scripts/build-review-pack.mjs && node --check scripts/check-market-index.mjs && node --check scripts/check-pack.mjs && node --check scripts/release-notes.mjs && node scripts/check-market-index.mjs --offline && node --test test/plugin.test.mjs test/review.test.mjs test/market-index.test.mjs test/check-pack.test.mjs test/release-notes.test.mjs",
+    "test": "node --check src/index.js && node --check src/frontmatter.js && node --check client.js && node --check lib/version-check.js && node --check scripts/lint-skills.mjs && node --check scripts/review-surface.mjs && node --check scripts/build-review-pack.mjs && node --check scripts/check-market-index.mjs && node --check scripts/check-pack.mjs && node --check scripts/release-notes.mjs && node scripts/check-market-index.mjs --offline && node --test test/plugin.test.mjs test/review.test.mjs test/market-index.test.mjs test/check-pack.test.mjs test/release-notes.test.mjs test/version.test.mjs test/version-ui.test.mjs",
     "lint:skills": "node scripts/lint-skills.mjs",
     "pack:check": "node scripts/check-pack.mjs",
     "review:check": "node scripts/review-surface.mjs --check",
@@ -61,6 +65,13 @@
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale"
+      ]
     },
     "compatibility": {
       "dsh": ">=0.4.0-rc.1 <0.5.0-0"

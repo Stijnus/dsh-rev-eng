@@ -24,7 +24,9 @@ DeepSeek Harness bundle, plus two optional overlays:
 | Path | What it is |
 | --- | --- |
 | `skills/` | 23 Markdown skill definitions and their reference files, scripts, templates, and example specs |
-| `src/` | about 200 dependency-free lines that register a skill provider over `skills/` |
+| `src/` | the dependency-free skill provider over `skills/` and the optional version-check route |
+| `lib/` | the dependency-free npm version probe used by the My Plugins rail card |
+| `client.js` | the browser half: the My Plugins Settings overview and the right-rail **Latest release** card |
 | `cordis.patch.yml` | the bundle layer: one row that mounts that provider |
 | `patches/rea-mcp.yml` | an optional overlay that mounts the REA MCP server with all 274 tools |
 | `review/` | the read-only review build documented in section 9 |
@@ -43,7 +45,7 @@ Each layer is separate. Installing one does not install the next.
 | Layer | What it is | What it can do | What it cannot do | Active when |
 | --- | --- | --- | --- | --- |
 | **L1 skills** | Markdown bodies plus their reference files, templates, and helper scripts | Tell an agent how to work: which tools to call, in what order, what evidence to keep | Execute anything itself; reach the network; read or write files on its own | The bundle is installed |
-| **L2 plugin** | `rev-eng-skills`, the skill provider | Read `skills/` inside its own package directory and serve the catalog to the skill registry | Network access, subprocesses, writes outside its package, credential access | The bundle is installed |
+| **L2 plugin** | `rev-eng-skills` skill provider, plus the owner-only version-check route and its My Plugins card | Read `skills/` inside its own package directory and serve the catalog to the skill registry; when the Plugins page asks, read this package's npm `latest` release over HTTPS and cache it for five minutes | Network access beyond that npm latest-release read, subprocesses, writes outside its package, credential access | The bundle is installed; the version route exists where `webServer` and `connection` are served |
 | **L3 full REA mount** | `patches/rea-mcp.yml` or REA's own `rea setup --client dsh` | All 274 REA tools: static analysis, decompilation, debuggers, Frida, browser capture, device operations | Anything the selected tool is not declared to do; anything your OS user cannot do | You add the row explicitly |
 | **L4 review mount** | `review/cordis.patch.yml` | 41 tools that read an artifact or retained Evidence and return facts | Launch a process, write a file, open a network connection, change a device, execute target code | You install the review build explicitly |
 
@@ -65,7 +67,9 @@ Installing the bundle:
 - registers a skill provider that reads files inside the installed package;
 - does **not** run a package install script (the package declares none);
 - does **not** download an analysis engine, model, or binary;
-- does **not** open a network connection;
+- does **not** open a network connection on its own: the My Plugins version
+  card asks the owner-only `GET /rev-eng/version` route, which reads the npm
+  `latest` release on demand and caches it for five minutes;
 - does **not** start a daemon, watcher, or background service;
 - does **not** send telemetry, crash reports, or usage data anywhere;
 - does **not** modify artifacts you later analyze.
@@ -150,7 +154,8 @@ session makes, not one the package can override.
   own; deleting the profile dependency does not delete exported artifacts.
 - **No upload.** The package contains no telemetry, analytics, crash reporting,
   or remote logging. The only network traffic it causes is the `npx` download
-  when a REA mount starts and whatever a tool you explicitly call performs.
+  when a REA mount starts, the npm latest-release read requested from the My
+  Plugins version card, and whatever a tool you explicitly call performs.
 
 ## 7. Boundaries on the agent
 
@@ -186,10 +191,11 @@ node scripts/build-review-pack.mjs           # -> dist/dsh-rev-eng-review-0.1.0.
 dsh plugin --profile web add /absolute/path/to/dist/dsh-rev-eng-review-0.1.0.tgz
 ```
 
-It contains the REA skill, the same skill provider, and one REA MCP row whose
+It contains the REA skill, the same skill provider (including the optional
+version-check route and its `lib/` helper), and one REA MCP row whose
 `toolPolicy.allow` lists 41 read-only tools. BAMA and the installers are
 excluded: BAMA compiles and runs apps, and the installers are a second install
-channel this build does not need.
+channel this build does not need. The review package ships no `client.js`.
 
 ### How the read-only set is derived
 

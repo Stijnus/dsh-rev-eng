@@ -156,6 +156,7 @@ test('the review manifest is private, hook-free and scoped to the REA skill', as
   assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml')
   assert.deepEqual(manifest.files, [
     'src/',
+    'lib/',
     'skills/',
     'surface/',
     'docs/',

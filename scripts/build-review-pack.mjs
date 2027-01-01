@@ -35,6 +35,7 @@ const COPIES = [
   { from: 'review/cordis.patch.yml', to: 'cordis.patch.yml' },
   { from: 'review/README.md', to: 'README.md' },
   { from: 'src', to: 'src' },
+  { from: 'lib', to: 'lib' },
   { from: 'skills/reverse-engineer-anything', to: 'skills/reverse-engineer-anything' },
   { from: 'docs/AUTHORIZATION.md', to: 'docs/AUTHORIZATION.md' },
   { from: 'docs/rea-disclaimer.md', to: 'docs/rea-disclaimer.md' },

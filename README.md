@@ -358,6 +358,12 @@ the agent which skill comes next.
   the directory on every `list()`, reads each `SKILL.md` with the flat
   frontmatter parser in [`src/frontmatter.js`](src/frontmatter.js), and serves
   the bodies on demand with the skill directory as the resource base.
+- Where the profile serves the web UI, the same plugin adds the owner-only
+  `GET /rev-eng/version` route through `ctx.webServer`, backed by the
+  dependency-free [`lib/version-check.js`](lib/version-check.js). The browser
+  half in [`client.js`](client.js) registers the read-only Settings overview
+  and mounts the **Latest release** card into the plugin page's right-hand rail
+  through a `react-dom` portal.
 - The provider runs at **rank 400 with source `bundled`**. That beats a copy in
   `~/.agents/skills` (rank 500), while project skill roots (ranks 100 to 200)
   and configured custom directories (rank 300) still win. A drop-in copy in
@@ -441,6 +447,33 @@ the `npx` launcher with an absolute `rea-agents/scripts/rea.mjs` entry point if
 you do not want resolution at call time. Raise `toolCallTimeoutMs` for large
 applications; a client timeout does not stop REA's work.
 
+## Plugins page: settings and version check
+
+The bundle has **no user-configurable plugin settings**: the `rev-eng-skills`
+row takes no options, and the optional REA MCP mount is a separate row in your
+profile's `cordis.patch.yml` (or the `--patch` overlay), not something this
+plugin writes. On **Plugins → Reverse engineer & Mac apps → Settings** the
+plugin therefore shows a short, read-only overview of what ships — the REA and
+BAMA skill packs, the `/rev-eng` and `/bama` routers, and where the optional
+REA MCP row lives — followed by the bundle's component list.
+
+The right-hand **Version information** rail gets a **Latest release** card from
+[`client.js`](client.js), below the native Current version / Code source /
+Package name facts. It shows whether this build matches the latest npm release
+(`Up to date`, `Update available`, `Ahead of npm`, `Not published on npm`, or
+`Couldn’t check for updates`), the last checked time, the latest version, and a
+**Check again** button. The card exists only in the rail; the main column never
+duplicates it.
+
+The card asks the Host's owner-only `GET /rev-eng/version` route, which reads
+the package's own `version` from its `package.json` and asks the npm registry
+(`registry.npmjs.org`, falling back to `registry.npmmirror.com`) for the
+`latest` dist-tag. A successful answer is cached for five minutes; **Check
+again** sends `?refresh=1` to bypass the cache. An unreachable registry or a
+missing npm release becomes a status value, not an HTTP error. A `link:` copy
+is never replaced from here: when an update exists the card links to the GitHub
+release and notes that a linked checkout updates from git.
+
 ## Differences from upstream
 
 The skills are the upstream workflows with dsh's tool names, path idioms, and
@@ -457,11 +490,13 @@ in the repository's `notes/bama-adaptations.md` and `notes/rea-adaptations.md`.
 ## Privacy and limits
 
 - The bundle installs Markdown and one small in-process provider. It starts no
-  process, opens no socket, downloads no engine, and writes nothing outside the
-  profile.
+  process, downloads no engine, and writes nothing outside the profile. The only
+  socket it opens is the npm latest-release lookup made when the Plugins page's
+  version card asks the owner-only `GET /rev-eng/version` route (cached five
+  minutes).
 - No telemetry, analytics, crash reporting, auto-update, or background service.
   The only network traffic the package causes is the first `npx` download when a
-  REA row starts.
+  REA row starts and that npm latest-release check.
 - The REA mount starts a local Node child process under the harness, which may
   launch Ghidra, Hopper, JADX, or Frida on demand. Analysis runs with your OS
   user's rights; the harness sandbox and approval prompts enforce the limits, not

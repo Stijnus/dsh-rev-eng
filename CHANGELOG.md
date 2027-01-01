@@ -5,6 +5,34 @@ All notable changes to this package are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [0.2.7] - 2027-01-01
+
+### Added
+
+- My Plugins integration for `dsh-rev-eng`. `client.js` registers
+  `plugins.bundle.config` keyed by the package name, showing a concise
+  read-only overview of the REA and BAMA skill packs (the bundle has no
+  user-configurable plugin settings), and `plugins.bundle.settings`, which
+  portals a **Latest release** card with **Check again** into the plugin
+  page's right-hand Version information rail below the native facts.
+- Host `GET /rev-eng/version` route (owner-only, `?refresh=1` bypass, five
+  minute cache) backed by the dependency-free `lib/version-check.js` helper
+  and this package's own name, version, and repository URL. The route is
+  optional: profiles without `webServer` and `connection` keep the skill
+  provider.
+- English and Chinese plugin-page dictionaries for the overview and version card,
+  plus tests for version comparison, the probe, the route, the client slot
+  registration, the rail portal, every status, refresh, and unmount cleanup.
+
+### Changed
+
+- `lib/` now ships in the npm package, and the read-only review build stages
+  it too because it mounts the same plugin source.
+- README privacy notes now mention the npm latest-release lookup the version
+  card performs on request.
+
 ## [0.2.6] - 2026-12-29
 
 ### Changed

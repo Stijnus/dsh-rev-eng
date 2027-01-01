@@ -9,13 +9,21 @@
  * user-invocable, whenToUse); scripts/lint-skills.mjs enforces it at the source.
  */
 
+import { readFileSync } from 'node:fs'
 import { readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ALLOWED_FRONTMATTER_KEYS, parseFrontmatter } from './frontmatter.js'
+import { createVersionProbe } from '../lib/version-check.js'
 
 const PROVIDER_NAME = 'rev-eng-skills'
 const SKILLS_PATH = fileURLToPath(new URL('../skills/', import.meta.url))
+const VERSION_ENDPOINT = '/rev-eng/version'
+const REPOSITORY_URL = 'https://github.com/Stijnus/dsh-rev-eng'
+/** This package's own manifest: the version card compares against its version. */
+const PACKAGE_JSON = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+const PACKAGE_NAME = PACKAGE_JSON.name
+const PACKAGE_VERSION = PACKAGE_JSON.version
 /**
  * Matches user-dsh roots: shadows ~/.agents/skills (rank 500), yields to
  * project roots and custom dirs (rank 100-300).
@@ -142,8 +150,78 @@ export const inject = ['skills']
 
 /**
  * Register the packaged skill provider on `ctx.skills`.
+ * Also serves the owner-only version check route where the web UI is present;
+ * the route is optional so TUI and headless profiles keep the provider.
  * @param {{ skills: { registerProvider: (factory: () => unknown) => unknown } }} ctx - plugin context
  */
 export function apply(ctx) {
   ctx.skills.registerProvider(() => createProvider(ctx))
+  // `ctx.inject` activates this child only where webServer and connection are
+  // served, so the skill provider still runs in profiles without a web UI.
+  if (typeof ctx.inject === 'function') {
+    ctx.inject(['webServer', 'connection', 'connection:authentication'], registerVersionRoute)
+  }
+}
+
+/**
+ * Register the owner-only `GET /rev-eng/version` route on the web server.
+ * @param {{ webServer: { register: (entry: object) => unknown }, effect: (callback: () => unknown) => unknown }} ctx - child context with webServer and connection services
+ */
+function registerVersionRoute(ctx) {
+  const probe = createVersionProbe({
+    name: PACKAGE_NAME,
+    current: PACKAGE_VERSION,
+    repository: REPOSITORY_URL,
+  })
+  ctx.effect(() => ctx.webServer.register({
+    kind: 'exact',
+    path: VERSION_ENDPOINT,
+    handler: (request, response) => serveVersion(ctx, probe, request, response),
+  }))
+}
+
+/**
+ * Report the latest npm release beside the running version for the Plugins rail
+ * card. The probe caches a successful answer for five minutes; `?refresh=1`
+ * (Check again) asks the registry again. Registry failures become a status value
+ * so the card can show a retryable message instead of an HTTP error.
+ */
+async function serveVersion(ctx, probe, request, response) {
+  const rejection = ownerRejection(ctx, request)
+  if (rejection) return respond(response, rejection.status, { reason: rejection.error })
+  if (request.method !== 'GET') return respond(response, 405, { reason: 'method-not-allowed' })
+  const url = new URL(request.url ?? VERSION_ENDPOINT, 'http://localhost')
+  try {
+    return respond(response, 200, await probe(url.searchParams.get('refresh') === '1'))
+  } catch {
+    return respond(response, 200, {
+      name: PACKAGE_NAME,
+      current: PACKAGE_VERSION,
+      latest: null,
+      status: 'unreachable',
+      registry: null,
+      npmUrl: `https://www.npmjs.com/package/${PACKAGE_NAME}`,
+      releaseUrl: `${REPOSITORY_URL}/releases/latest`,
+      checkedAt: Date.now(),
+    })
+  }
+}
+
+/** Only the profile owner may ask the host to contact the npm registry. */
+function ownerRejection(ctx, request) {
+  const admission = ctx.connection.admit(request)
+  if ('rejection' in admission) {
+    return { status: admission.rejection, error: admission.rejection === 401 ? 'unauthorized' : 'forbidden' }
+  }
+  if (admission.peer.principal.kind !== 'owner') return { status: 403, error: 'forbidden' }
+  return null
+}
+
+function respond(response, status, payload) {
+  if (response.writableEnded || response.headersSent === true) return
+  response.writeHead(status, {
+    'content-type': 'application/json; charset=utf-8',
+    'cache-control': 'no-store',
+  })
+  response.end(JSON.stringify(payload))
 }
