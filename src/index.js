@@ -22,6 +22,17 @@ const VERSION_ENDPOINT = '/rev-eng/version'
 const REPOSITORY_URL = 'https://github.com/Stijnus/dsh-rev-eng'
 /** This package's own manifest: the version card compares against its version. */
 const PACKAGE_JSON = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+
+/** Read the installed manifest on each request so a linked bump shows at once. */
+function currentVersion() {
+  try {
+    const version = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version
+    if (typeof version === 'string' && version !== '') return version
+  } catch {
+    // A missing or unreadable manifest leaves the loaded version.
+  }
+  return PACKAGE_VERSION
+}
 const PACKAGE_NAME = PACKAGE_JSON.name
 const PACKAGE_VERSION = PACKAGE_JSON.version
 /**
@@ -170,7 +181,7 @@ export function apply(ctx) {
 function registerVersionRoute(ctx) {
   const probe = createVersionProbe({
     name: PACKAGE_NAME,
-    current: PACKAGE_VERSION,
+    current: currentVersion,
     repository: REPOSITORY_URL,
   })
   ctx.effect(() => ctx.webServer.register({
@@ -196,7 +207,7 @@ async function serveVersion(ctx, probe, request, response) {
   } catch {
     return respond(response, 200, {
       name: PACKAGE_NAME,
-      current: PACKAGE_VERSION,
+      current: currentVersion(),
       latest: null,
       status: 'unreachable',
       registry: null,
