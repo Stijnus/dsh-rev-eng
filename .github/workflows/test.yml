@@ -3,6 +3,15 @@ name: tests
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'market-index.json'
+      - 'README.md'
+      - 'RELEASING.md'
+      - 'CHANGELOG.md'
+      - 'PROVENANCE.md'
+      - 'docs/**'
+      - 'notes/**'
+      - 'verification/REPORT.md'
   pull_request:
 
 permissions:
